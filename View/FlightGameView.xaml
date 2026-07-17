@@ -1,0 +1,98 @@
+﻿<UserControl x:Class="PlaneTrainer.View.FlightGameView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PlaneTrainer.View"
+             xmlns:ViewModels="clr-namespace:PlaneTrainer.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=ViewModels:FlightGameViewModel, IsDesignTimeCreatable=True}"
+             d:DesignHeight="450" d:DesignWidth="800" SizeChanged="UserControl_SizeChanged"
+             Focusable="True">
+
+
+    <Grid>
+        <!--Разметка-->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0.3*"/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="0.25*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition Height="0.4*"/>
+
+
+        </Grid.RowDefinitions>
+
+        <!--Игровое поле-->
+        <Canvas x:Name="GameCanvas" 
+            Grid.RowSpan="2" Grid.ColumnSpan="5" 
+            Background="LightBlue" 
+            Width="{Binding GameWidth}" 
+            Height="{Binding GameHeight}">
+
+
+
+            <ItemsControl ItemsSource="{Binding Obstacles}" Grid.RowSpan="2" Grid.ColumnSpan="5">
+                <!--Куда ложить-->
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <Canvas/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <!--Пресет для препятсвия-->
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Rectangle Fill="Red" Width="{Binding Width}" Height="{Binding Height}"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+
+                <!--Заставить контейнер препятствий применять свойства на себя-->
+                <ItemsControl.ItemContainerStyle>
+                    <Style TargetType="ContentPresenter">
+                        <Setter Property="Canvas.Left" Value="{Binding X}" />
+                        <Setter Property="Canvas.Top" Value="{Binding Y}" />
+                    </Style>
+                </ItemsControl.ItemContainerStyle>
+            </ItemsControl>
+
+            <Rectangle Fill="Green" Width="{Binding PlaneW}" Height="{Binding PlaneH}" Grid.Row="1" Canvas.Left="{Binding PlaneX}" Canvas.Top="{Binding PlaneY}" HorizontalAlignment="Center" VerticalAlignment="Top" />
+
+        </Canvas>
+
+        <!--Нижняя полоса-->
+        <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="8*"/>
+                <ColumnDefinition Width="8*"/>
+                <ColumnDefinition Width="8*"/>
+                <ColumnDefinition Width="8*"/>
+            </Grid.ColumnDefinitions>
+
+            <!--====================================-->
+            <Rectangle x:Name="MenuBackground" Grid.ColumnSpan="5" Fill="#FF2CFF9A"/>
+
+            <Viewbox Stretch="Uniform" Margin="5,10,5,10" Grid.ColumnSpan="2">
+                <Button Content="Стоп" Command="{Binding BreakTheFlightCommand}" />
+            </Viewbox>
+
+            <Viewbox Stretch="Uniform" Grid.Column="2" Margin="20,0,20,0">
+                <Button Content="Рекомендация высоты"/>
+            </Viewbox>
+
+            <Viewbox Stretch="Uniform" Grid.Column="3" Margin="20,0,20,0">
+                <Button Content="Рекомендация скорости" />
+            </Viewbox>
+
+            <Viewbox Stretch="Uniform" Grid.Column="4" Margin="20,0,20,0">
+                <Button Content="До конца маршрута"/>
+            </Viewbox>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,30 @@
+﻿<Application x:Class="PlaneTrainer.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:PlaneTrainer"
+             
+             xmlns:ViewModels="clr-namespace:PlaneTrainer.ViewModels"
+             xmlns:View="clr-namespace:PlaneTrainer.View"
+             StartupUri="MainWindow.xaml">
+    
+    <Application.Resources>
+        
+        <DataTemplate DataType="{x:Type ViewModels:MainViewModel}">
+            <View:MainView/>
+        </DataTemplate>
+        
+        <DataTemplate DataType="{x:Type ViewModels:FlightSettingsViewModel}">
+            <View:FlightSettingsView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type ViewModels:PreviousFlightsViewModel}">
+            <View:PreviousFlightsView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type ViewModels:FlightGameViewModel}">
+            <View:FlightGameView/>
+        </DataTemplate>
+
+
+    </Application.Resources>
+</Application>
