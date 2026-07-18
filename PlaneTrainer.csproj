@@ -58,6 +58,7 @@
     <Compile Include="Commands\RelayCommand.cs" />
     <Compile Include="Models\ModelBase.cs" />
     <Compile Include="Models\Obstacle.cs" />
+    <Compile Include="Models\Plane.cs" />
     <Compile Include="Services\IGameTimerService.cs" />
     <Compile Include="Services\INavigationService.cs" />
     <Compile Include="Services\NavigationService.cs" />

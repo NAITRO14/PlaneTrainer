@@ -61,7 +61,7 @@
                 </ItemsControl.ItemContainerStyle>
             </ItemsControl>
 
-            <Rectangle Fill="Green" Width="{Binding PlaneW}" Height="{Binding PlaneH}" Grid.Row="1" Canvas.Left="{Binding PlaneX}" Canvas.Top="{Binding PlaneY}" HorizontalAlignment="Center" VerticalAlignment="Top" />
+            <Rectangle Fill="Green" Width="{Binding plane.W}" Height="{Binding plane.H}" Grid.Row="1" Canvas.Left="{Binding plane.X}" Canvas.Top="{Binding plane.Y}" HorizontalAlignment="Center" VerticalAlignment="Top" />
 
         </Canvas>
 

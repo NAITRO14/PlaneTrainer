@@ -2,26 +2,32 @@
 using PlaneTrainer.Models;
 using PlaneTrainer.Services;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Input;
-using System.Windows.Media.Media3D;
 
 namespace PlaneTrainer.ViewModels
 {
     internal class FlightGameViewModel : ViewModelBase
     {
-        private ObservableCollection<Obstacle> _obstacles = new ObservableCollection<Obstacle>();
+        //Сервисы
+        private IGameTimerService TimerService;
+        private readonly Random rand = new Random();
+
+        //============================================
+        //============================================
+        //============================================
+
+        //Значения
+        private ObservableCollection<Obstacle> _obstacles;
         public ObservableCollection<Obstacle> Obstacles
         {
             get => _obstacles;
             set => SetProperty(ref _obstacles, value);
         }
-        public Diffs dif {  get; set; }
+        public Diffs dif { get; set; }
+        public Plane plane { get; private set; }
 
         //============================================
         //============================================
@@ -29,6 +35,8 @@ namespace PlaneTrainer.ViewModels
 
         //Комманды
         public ICommand BreakTheFlightCommand { get; set; }
+        private ICommand PlaneTouchedCommand { get; set; }
+        private ICommand GameIsOverCommand { get; set; }
 
         //============================================
         //============================================
@@ -41,7 +49,6 @@ namespace PlaneTrainer.ViewModels
             get => _menuBackgroundHeight;
             set => SetProperty(ref _menuBackgroundHeight, value);
         }
-
         private double _gameWidth = 800;
         public double GameWidth
         {
@@ -59,160 +66,55 @@ namespace PlaneTrainer.ViewModels
         //============================================
         //============================================
 
-        //Самолетик
-        //X
-        private double _planeX = 10;
-        public double PlaneX 
-        {
-            get => _planeX;
-            set
-            {
-                SetProperty(ref _planeX, value);
-            }
-        }
-
-        //Y
-        private double _planeY = 327;
-        public double PlaneY
-        {
-            get => _planeY;
-            set
-            {
-                SetProperty(ref _planeY, value);
-            }
-        }
-
-        //W
-        private double _planeW;
-        public double PlaneW
-        {
-            get => _planeW;
-            set
-            {
-                SetProperty(ref _planeW, value);
-            }
-        }
-
-        //H
-        private double _planeH;
-        public double PlaneH
-        {
-            get => _planeH;
-            set
-            {
-                SetProperty(ref _planeH, value);
-            }
-        }
-
-        //============================================
-        //============================================
-        //============================================
-
-        private IGameTimerService TimerService;
-        private Random rand = new Random();
-
         //Методы
         public FlightGameViewModel(Diffs dif, IGameTimerService timer)
         {
             Title = "Текущий полет";
-            BreakTheFlightCommand = new RelayCommand(BreakTheFlight);
 
+            //Установка знаечний
+            _obstacles = new ObservableCollection<Obstacle>();
+            plane = new Plane()
+            {
+                X = 10,
+                Y = 327,
+                H = GameWidth * 0.03,
+                W = GameWidth * 0.03
+            };
+            this.dif = dif;
+
+            //Команды
+            BreakTheFlightCommand = new RelayCommand(BreakTheFlight);
+            PlaneTouchedCommand = new RelayCommand(PlaneTouchedHandler);
+            GameIsOverCommand = new RelayCommand(StopTheFlight);
+
+            //Таймер
             TimerService = timer;
             TimerService.Interval = 100;
             TimerService.Tick += Tick;
             TimerService.Start();
-
-            this.dif = dif;
-
-            //Базовая установка размеров
-            PlaneH = GameWidth * 0.03;
-            PlaneW = GameWidth * 0.03;
-        }
-        public void UpdateObjectsSize(double oldWidth, double oldHeight)
-        {
-            if (oldWidth != 0 && oldHeight != 0)
-            {
-                double PrevRatioX = PlaneX / oldHeight;
-                double PrevRatioY = PlaneY / oldWidth;
-
-                PlaneX = PrevRatioX * GameHeight;
-                PlaneY = PrevRatioY * GameWidth;
-
-                PlaneH = GameWidth * 0.03;
-                PlaneW = GameWidth * 0.03;
-            }
-
-            foreach (var item in Obstacles)
-            {
-                item.Width = (rand.NextDouble() + 1) * GameWidth * 0.05;
-                item.Height = (rand.NextDouble() + 1) * GameHeight * 0.05;
-
-                double PrevRatioX = item.X / oldWidth; 
-                double PrevRatioY = item.Y / oldHeight;
-
-                item.X = PrevRatioX * (GameWidth);
-                item.Y = PrevRatioY * (GameHeight);
-            }
         }
 
-        //Нужен только для конструтора в редакторе
-        public FlightGameViewModel()
-        {
-            Title = "Текущий полет";
-            BreakTheFlightCommand = new RelayCommand(BreakTheFlight);
-        }
-
-        //Приватные методы
-        private void UpdatePosition()
-        {
-            if (Keyboard.IsKeyDown(Key.Up))
-            {
-                if (PlaneY > 0)
-                {
-                    PlaneY -= 10;
-                }
-            }
-            else if (Keyboard.IsKeyDown(Key.Down))
-            {
-                if (PlaneY + PlaneH < GameHeight - MenuBackgroundHeight)
-                {
-                    PlaneY += 10;
-                }
-            }
-
-            if (Keyboard.IsKeyDown(Key.Right))
-            {
-                if (PlaneX + PlaneW < GameWidth)
-                {
-                    PlaneX += 10;
-                }
-            }
-            else if (Keyboard.IsKeyDown(Key.Left))
-            {
-                if (PlaneX > 0)
-                {
-                    PlaneX -= 10;
-                }
-            }
-        }
+        //Основной игровой цикл
         private void Tick(object sender, EventArgs e)
         {
             UpdatePosition();
+            CheckIfCrushed();
 
-            //шанс 0.2, что препятствие появится
+            //шанс 0.1, что препятствие появится
             int crt = rand.Next(0, 10);
             if (crt == 1)
             {
+                double height = (rand.NextDouble() + 1) * GameHeight * 0.05;
                 Obstacles.Add(new Obstacle()
                 {
-                    X = GameWidth,
-                    Y = rand.Next(0, Convert.ToInt32(GameHeight)),
                     Width = (rand.NextDouble() + 1) * GameWidth * 0.05,
-                    Height = (rand.NextDouble() + 1) * GameHeight * 0.05,
+                    Height = height,
+                    X = GameWidth,
+                    Y = rand.Next(0, Convert.ToInt32(GameHeight - MenuBackgroundHeight - height)),
                     isActive = true,
                 });
             }
-            
+
             //Обновить позиции препятсвий
             foreach (var obstacle in Obstacles)
             {
@@ -237,10 +139,108 @@ namespace PlaneTrainer.ViewModels
                 }
             }
         }
+        private void UpdatePosition()
+        {
+            if (Keyboard.IsKeyDown(Key.Up))
+            {
+                if (plane.Y > 0)
+                {
+                    plane.Y -= 10;
+                }
+            }
+            else if (Keyboard.IsKeyDown(Key.Down))
+            {
+                if (plane.Y + plane.H < GameHeight - MenuBackgroundHeight)
+                {
+                    plane.Y += 10;
+                }
+            }
+
+            if (Keyboard.IsKeyDown(Key.Right))
+            {
+                if (plane.X + plane.W < GameWidth)
+                {
+                    plane.X += 10;
+                }
+            }
+            else if (Keyboard.IsKeyDown(Key.Left))
+            {
+                if (plane.X > 0)
+                {
+                    plane.X -= 10;
+                }
+            }
+        }
+
+        //============================================
+
+        //Вспомогательные методы(просто делегирующие)
+        public void UpdateObjectsSize(double oldWidth, double oldHeight)
+        {
+            if (oldWidth != 0 && oldHeight != 0)
+            {
+                double PrevRatioX = plane.X / oldHeight;
+                double PrevRatioY = plane.Y / oldWidth;
+
+                plane.X = PrevRatioX * GameHeight;
+                plane.Y = PrevRatioY * GameWidth;
+
+                plane.H = GameWidth * 0.03;
+                plane.W = GameWidth * 0.03;
+            }
+
+            foreach (var item in Obstacles)
+            {
+                item.Width = (rand.NextDouble() + 1) * GameWidth * 0.05;
+                item.Height = (rand.NextDouble() + 1) * GameHeight * 0.05;
+
+                double PrevRatioX = item.X / oldWidth;
+                double PrevRatioY = item.Y / oldHeight;
+
+                item.X = PrevRatioX * GameWidth;
+                item.Y = PrevRatioY * GameHeight;
+            }
+        }
+        private void CheckIfCrushed()
+        {
+            foreach (var obstacle in Obstacles)
+            {
+                if (plane.isTouched(obstacle))
+                {
+                    PlaneTouchedCommand.Execute(obstacle);
+                }
+            }
+        }
+
+        //============================================
+
+        //Нужен только для конструтора в редакторе
+        public FlightGameViewModel()
+        {
+            Title = "Текущий полет";
+            BreakTheFlightCommand = new RelayCommand(BreakTheFlight);
+        }
+
+        //============================================
+
+        //Обработчики комманд ICommand
         private void BreakTheFlight(object p)
         {
             NavigationService.Instance.NavigateTo<MainViewModel>();
         }
+        private void StopTheFlight(object p)
+        {
+            MessageBox.Show("Touched!");
+        }
+        private void PlaneTouchedHandler(object p)
+        {
+            if (p is Obstacle)
+            {
+                GameIsOverCommand.Execute(true);
+            }
+        }
+
+        
 
     }
 }
