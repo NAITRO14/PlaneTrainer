@@ -27,13 +27,6 @@ namespace PlaneTrainer
         public MainWindow()
         {
             InitializeComponent();
-
-            var Shell = new ShellViewModel();
-            NavigationService.Inicialize(Shell);
-
-            DataContext = Shell;
-
-            NavigationService.Instance.NavigateTo<MainViewModel>();
         }
 
         private void Window_SizeChanged(object sender, SizeChangedEventArgs e)

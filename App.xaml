@@ -4,8 +4,7 @@
              xmlns:local="clr-namespace:PlaneTrainer"
              
              xmlns:ViewModels="clr-namespace:PlaneTrainer.ViewModels"
-             xmlns:View="clr-namespace:PlaneTrainer.View"
-             StartupUri="MainWindow.xaml">
+             xmlns:View="clr-namespace:PlaneTrainer.View">
     
     <Application.Resources>
         

@@ -20,20 +20,20 @@ namespace PlaneTrainer.ViewModels
     internal class FlightSettingsViewModel : ViewModelBase
     {
         private Diffs dif {  get; set; }
-
         public ICommand ToMainPageCommand { get; set; }
         public ICommand StartTheFlightCommand {  get; set; }
-
-
         public ICommand ChangeDifficultyCommand {  get; set; }
 
-        public FlightSettingsViewModel() 
+        private INavigationService _navigationService;
+
+        public FlightSettingsViewModel(INavigationService nav) 
         { 
             Title = "Настройка полета"; 
             ToMainPageCommand = new RelayCommand(ToMainPage);
             StartTheFlightCommand = new RelayCommand(StartTheFlight);
-
             ChangeDifficultyCommand = new RelayCommand(ChangeDifficulty);
+
+            _navigationService = nav;
         }
 
         private void ChangeDifficulty(object p)
@@ -64,12 +64,12 @@ namespace PlaneTrainer.ViewModels
             var timer = new WPFTimer();
             var parameters = new object[] { dif, timer };
 
-            NavigationService.Instance.NavigateTo<FlightGameViewModel>(parameters);
+            _navigationService.NavigateTo<FlightGameViewModel>(parameters);
         }
 
         private void ToMainPage(object parameter)
         {
-            NavigationService.Instance.NavigateTo<MainViewModel>();
+            _navigationService.NavigateTo<MainViewModel>();
         }
     }
 }

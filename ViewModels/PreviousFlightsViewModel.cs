@@ -19,7 +19,7 @@ namespace PlaneTrainer.ViewModels
         }
         private void ToMainPage(object parameter)
         {
-            NavigationService.Instance.NavigateTo<MainViewModel>();
+            
         }
     }
 }

@@ -15,21 +15,25 @@ namespace PlaneTrainer.ViewModels
         public ICommand ToFlightPageCommand { get; set; }
         public ICommand ToPreviousFlightsPageCommand { get; set; }
 
+        private INavigationService _navigationService;
+
         //Methods
-        public MainViewModel() 
+        public MainViewModel(INavigationService nav) 
         {
             Title = "Главная страница";
             ToFlightPageCommand = new RelayCommand(ToFlightPage);
             ToPreviousFlightsPageCommand = new RelayCommand(ToPreviousFlightsPage);
+
+            _navigationService = nav;
         }
         private void ToFlightPage(object parametr)
         {
-            NavigationService.Instance.NavigateTo<FlightSettingsViewModel>();
+            _navigationService.NavigateTo<FlightSettingsViewModel>();
         }
 
         private void ToPreviousFlightsPage(object parametr)
         {
-            NavigationService.Instance.NavigateTo<PreviousFlightsViewModel>();
+            _navigationService.NavigateTo<PreviousFlightsViewModel>();
         }
     }
 }
