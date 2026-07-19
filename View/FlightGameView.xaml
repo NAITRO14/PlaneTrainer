@@ -91,7 +91,7 @@
             </Viewbox>
 
             <Viewbox Stretch="Uniform" Grid.Column="4" Margin="20,0,20,0">
-                <Button Content="До конца маршрута"/>
+                <Button Content="{Binding flight.LeftFootage}"/>
             </Viewbox>
         </Grid>
     </Grid>

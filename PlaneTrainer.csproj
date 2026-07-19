@@ -56,6 +56,9 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Commands\RelayCommand.cs" />
+    <Compile Include="Models\CurFlightData.cs" />
+    <Compile Include="Models\CurUserProfile.cs" />
+    <Compile Include="Models\FlightData.cs" />
     <Compile Include="Models\ModelBase.cs" />
     <Compile Include="Models\Obstacle.cs" />
     <Compile Include="Models\Plane.cs" />

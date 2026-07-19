@@ -26,8 +26,9 @@ namespace PlaneTrainer.ViewModels
             get => _obstacles;
             set => SetProperty(ref _obstacles, value);
         }
-        public Diffs dif { get; set; }
+        public Diffs dif { get; private set; }
         public Plane plane { get; private set; }
+        public CurFlightData flight {  get; private set; }
 
         //============================================
         //============================================
@@ -67,12 +68,14 @@ namespace PlaneTrainer.ViewModels
         //============================================
 
         //Методы
-        public FlightGameViewModel(Diffs dif, IGameTimerService timer)
+        public FlightGameViewModel(Diffs _dif, IGameTimerService timer)
         {
             Title = "Текущий полет";
 
             //Установка знаечний
             _obstacles = new ObservableCollection<Obstacle>();
+            this.dif = _dif;
+            SetFlightParams();
             plane = new Plane()
             {
                 X = 10,
@@ -80,7 +83,7 @@ namespace PlaneTrainer.ViewModels
                 H = GameWidth * 0.03,
                 W = GameWidth * 0.03
             };
-            this.dif = dif;
+            
 
             //Команды
             BreakTheFlightCommand = new RelayCommand(BreakTheFlight);
@@ -94,11 +97,15 @@ namespace PlaneTrainer.ViewModels
             TimerService.Start();
         }
 
+        
+
         //Основной игровой цикл
         private void Tick(object sender, EventArgs e)
         {
             UpdatePosition();
             CheckIfCrushed();
+
+            flight.CurFootage += 5;
 
             //шанс 0.1, что препятствие появится
             int crt = rand.Next(0, 10);
@@ -210,6 +217,35 @@ namespace PlaneTrainer.ViewModels
                     PlaneTouchedCommand.Execute(obstacle);
                 }
             }
+        }
+        private void SetFlightParams()
+        {
+            int _footage = 0;
+
+            switch (dif)
+            {
+                case Diffs.Easy:
+                    {
+                        _footage = 2000;
+                        break;
+                    }
+                case Diffs.Normal:
+                    {
+                        _footage = 3500;
+                        break;
+                    }
+                case Diffs.Hard:
+                    {
+                        _footage = 5000;
+                        break;
+                    }
+            }
+
+            flight = new CurFlightData()
+            {
+                Footage = _footage,
+                CurFootage = 0,
+            };
         }
 
         //============================================
