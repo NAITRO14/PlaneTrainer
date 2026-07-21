@@ -14,7 +14,7 @@ namespace PlaneTrainer.ViewModels
         //Сервисы
         private IGameTimerService TimerService;
         private readonly Random rand = new Random();
-        private readonly INavigationService _navigationService;
+        private readonly INavigationService navigationService;
 
         //============================================
         //============================================
@@ -84,7 +84,7 @@ namespace PlaneTrainer.ViewModels
                 H = GameWidth * 0.03,
                 W = GameWidth * 0.03
             };
-            _navigationService = nav;
+            navigationService = nav;
             
 
             //Команды
@@ -264,7 +264,7 @@ namespace PlaneTrainer.ViewModels
         //Обработчики комманд ICommand
         private void BreakTheFlight(object p)
         {
-            _navigationService.NavigateTo<MainViewModel>();
+            navigationService.NavigateTo<MainViewModel>();
         }
         private void StopTheFlight(object p)
         {

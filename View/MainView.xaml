@@ -38,7 +38,7 @@
             </Viewbox>
             
             <Viewbox Grid.Row="6">
-                <Button Content="Профиль"/>
+                <Button Content="Профиль" Command="{Binding ToProfileCommand}"/>
             </Viewbox>
             
             

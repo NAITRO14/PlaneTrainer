@@ -42,12 +42,16 @@ namespace PlaneTrainer
         {
             services.AddSingleton<ShellViewModel>();
             services.AddSingleton<INavigationService,  NavigationService>();
+            services.AddSingleton<IUserDataService, UserDataService>();
             services.AddTransient<IGameTimerService, WPFTimer>();
 
             services.AddTransient<MainViewModel>();
             services.AddTransient<FlightSettingsViewModel>();
             services.AddTransient<FlightGameViewModel>();
             services.AddTransient<PreviousFlightsViewModel>();
+            services.AddTransient<LoginViewModel>();
+            services.AddTransient<RegisterViewModel>();
+            services.AddTransient<ProfileViewModel>();
         }
     }
 }

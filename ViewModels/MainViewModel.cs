@@ -12,28 +12,39 @@ namespace PlaneTrainer.ViewModels
 {
     internal class MainViewModel : ViewModelBase
     {
-        public ICommand ToFlightPageCommand { get; set; }
-        public ICommand ToPreviousFlightsPageCommand { get; set; }
+        public ICommand ToFlightPageCommand { get; private set; }
+        public ICommand ToPreviousFlightsPageCommand { get; private set; }
+        public ICommand ToProfileCommand { get; private set; }
 
-        private INavigationService _navigationService;
+
+        private INavigationService navigationService;
+        private IUserDataService userDataService;
 
         //Methods
-        public MainViewModel(INavigationService nav) 
+        public MainViewModel(INavigationService nav, IUserDataService ud) 
         {
             Title = "Главная страница";
             ToFlightPageCommand = new RelayCommand(ToFlightPage);
             ToPreviousFlightsPageCommand = new RelayCommand(ToPreviousFlightsPage);
+            ToProfileCommand = new RelayCommand(ToProfile);
+            userDataService = ud;
 
-            _navigationService = nav;
+            navigationService = nav;
         }
+
+        private void ToProfile(object obj)
+        {
+            userDataService.ShowNeededMenu(navigationService);
+        }
+
         private void ToFlightPage(object parametr)
         {
-            _navigationService.NavigateTo<FlightSettingsViewModel>();
+            navigationService.NavigateTo<FlightSettingsViewModel>();
         }
 
         private void ToPreviousFlightsPage(object parametr)
         {
-            _navigationService.NavigateTo<PreviousFlightsViewModel>();
+            navigationService.NavigateTo<PreviousFlightsViewModel>();
         }
     }
 }

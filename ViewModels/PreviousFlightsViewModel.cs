@@ -12,14 +12,18 @@ namespace PlaneTrainer.ViewModels
     internal class PreviousFlightsViewModel : ViewModelBase
     {
         public ICommand ToMainPageCommand { get; set; }
-        public PreviousFlightsViewModel()
+
+        private INavigationService navigationService;
+        public PreviousFlightsViewModel(INavigationService nav)
         {
             Title = "Предыдущие полеты";
+
             ToMainPageCommand = new RelayCommand(ToMainPage);
+            navigationService = nav;
         }
         private void ToMainPage(object parameter)
         {
-            
+            navigationService.NavigateTo<MainViewModel>();
         }
     }
 }

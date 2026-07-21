@@ -24,7 +24,7 @@ namespace PlaneTrainer.ViewModels
         public ICommand StartTheFlightCommand {  get; set; }
         public ICommand ChangeDifficultyCommand {  get; set; }
 
-        private INavigationService _navigationService;
+        private INavigationService navigationService;
 
         public FlightSettingsViewModel(INavigationService nav) 
         { 
@@ -33,7 +33,7 @@ namespace PlaneTrainer.ViewModels
             StartTheFlightCommand = new RelayCommand(StartTheFlight);
             ChangeDifficultyCommand = new RelayCommand(ChangeDifficulty);
 
-            _navigationService = nav;
+            navigationService = nav;
         }
 
         private void ChangeDifficulty(object p)
@@ -64,12 +64,12 @@ namespace PlaneTrainer.ViewModels
             var timer = new WPFTimer();
             var parameters = new object[] { dif, timer };
 
-            _navigationService.NavigateTo<FlightGameViewModel>(parameters);
+            navigationService.NavigateTo<FlightGameViewModel>(parameters);
         }
 
         private void ToMainPage(object parameter)
         {
-            _navigationService.NavigateTo<MainViewModel>();
+            navigationService.NavigateTo<MainViewModel>();
         }
     }
 }

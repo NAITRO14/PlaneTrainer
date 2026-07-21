@@ -24,6 +24,17 @@
             <View:FlightGameView/>
         </DataTemplate>
 
+        <DataTemplate DataType="{x:Type ViewModels:LoginViewModel}">
+            <View:LoginView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type ViewModels:RegisterViewModel}">
+            <View:RegisterView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type ViewModels:ProfileViewModel}">
+            <View:ProfileView/>
+        </DataTemplate>
 
     </Application.Resources>
 </Application>
