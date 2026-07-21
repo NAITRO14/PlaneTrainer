@@ -48,15 +48,18 @@ namespace PlaneTrainer.Services
 
         public void LoadUserData(string Login)
         {
-            CurrentUser = JsonSerializer.Deserialize<CurUserProfile>(File.ReadAllText($"{Login}'s_Data.txt"));
+            CurrentUser = JsonSerializer.Deserialize<CurUserProfile>(File.ReadAllText($"{Login}.json"));
         }
 
         public void SaveUserData()
         {
             if (CurrentUser != null)
             {
+                string profilePath = GetUsersFolder();
+                profilePath = Path.Combine(profilePath, $"{CurrentUser.Login}.json");
+
                 var json = JsonSerializer.Serialize(CurrentUser);
-                File.WriteAllText($"{CurrentUser.Login}'s_Data.txt", json);
+                File.WriteAllText(profilePath, json);
             }
             
         }
@@ -71,6 +74,34 @@ namespace PlaneTrainer.Services
             {
                 nav.NavigateTo<ProfileViewModel>();
             }
+        }
+
+        private string GetUsersFolder()
+        {
+            string basePath = AppDomain.CurrentDomain.BaseDirectory;
+
+            string folder = Path.Combine(basePath, "Data", "Users");
+
+            if (!Directory.Exists(folder))
+            {
+                Directory.CreateDirectory(folder);
+            }
+            
+            return folder;
+        }
+
+        public void Login(string login, string Pass)
+        {
+            string profile = Path.Combine(GetUsersFolder(), $"{login}.json");
+            if (File.Exists(profile))
+            {
+                CurrentUser = JsonSerializer.Deserialize<CurUserProfile>(File.ReadAllText(profile));
+            }
+            else
+            {
+                MessageBox.Show("Пользователь не найден!");
+            }
+
         }
     }
 }

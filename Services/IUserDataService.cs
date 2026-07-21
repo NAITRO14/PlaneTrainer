@@ -17,5 +17,6 @@ namespace PlaneTrainer.Services
         void ShowNeededMenu(INavigationService nav);
         void QuitAccount();
         void CreateEmptyUser(string _login, string _password);
+        void Login(string login, string password);
     }
 }
