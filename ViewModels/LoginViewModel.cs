@@ -18,20 +18,26 @@ namespace PlaneTrainer.ViewModels
         public ICommand ToRegisterPageCommand {  get; private set; }
         public ICommand LoginCommand { get; private set; }
 
+        //==================================
+        //==================================
+        //==================================
+
         //Сервисы
         private INavigationService navigationService;
         private IUserDataService userDataService;
 
+        //==================================
+        //==================================
+        //==================================
 
         //Значения
         public tmpUserData tmpUser { get; private set; }
 
-
         //==================================
         //==================================
         //==================================
 
-        //Конструкторы
+        //методы
         public LoginViewModel() { }
         
         public LoginViewModel(INavigationService nav, IUserDataService user)
@@ -48,6 +54,11 @@ namespace PlaneTrainer.ViewModels
             userDataService = user;
         }
 
+        //==================================
+        //==================================
+        //==================================
+
+        //обработчики комманд
         private void Login(object obj)
         {
             try
@@ -60,22 +71,15 @@ namespace PlaneTrainer.ViewModels
             {
                 MessageBox.Show($"Не удалось найти пользователя с именем {e.Message}");
             }
-            catch ( PasswordIsIncorrectException e)
+            catch (PasswordIsIncorrectException e)
             {
                 MessageBox.Show(e.Message);
             }
         }
-
-        //==================================
-        //==================================
-        //==================================
-
-        //Методы
         private void ToRegisterPage(object obj)
         {
             navigationService.NavigateTo<RegisterViewModel>();
         }
-
         private void ToMainViewPage(object obj)
         {
             navigationService.NavigateTo<MainViewModel>();

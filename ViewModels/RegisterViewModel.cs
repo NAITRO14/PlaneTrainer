@@ -12,7 +12,7 @@ using System.Windows.Input;
 
 namespace PlaneTrainer.ViewModels
 {
-
+    //нужен, чтобы помогать обрабатывать регистрацию и вход
     internal class tmpUserData : CurUserProfile
     {
         public string PasswordAgain {  get; set; }

@@ -17,9 +17,17 @@ namespace PlaneTrainer.ViewModels
         public ICommand ToMainPageCommand { get; private set; }
         public ICommand LogoutCommand { get; private set; }
 
+        //==================================
+        //==================================
+        //==================================
+
         //Сервисы
         private INavigationService navigationService;
         private IUserDataService userDataService;
+
+        //==================================
+        //==================================
+        //==================================
 
         //Значения
         public CurUserProfile Profile { get; private set; }
@@ -36,12 +44,16 @@ namespace PlaneTrainer.ViewModels
             LogoutCommand = new RelayCommand(Logout);
         }
 
+        //==================================
+        //==================================
+        //==================================
+
+        //Обработчики комманд
         private void Logout(object obj)
         {
             userDataService.QuitAccount();
             navigationService.NavigateTo<MainViewModel>();
         }
-
         private void ToMainPage(object obj)
         {
             navigationService.NavigateTo<MainViewModel>();

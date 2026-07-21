@@ -8,9 +8,9 @@ using System.Windows.Shapes;
 
 namespace PlaneTrainer.ViewModels
 {
+    //контролирует текущее меню
     internal class ShellViewModel : ViewModelBase
     {
-        //Properties/field
         private ViewModelBase _currentPage;
         public ViewModelBase CurrentPage
         {

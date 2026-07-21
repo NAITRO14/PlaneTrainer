@@ -35,21 +35,12 @@ namespace PlaneTrainer.ViewModels
             get => _obstacles;
             set => SetProperty(ref _obstacles, value);
         }
+
+
         public Diffs dif { get; private set; }
         public Plane plane { get; private set; }
         public CurFlightData flight {  get; private set; }
 
-        //============================================
-        //============================================
-        //============================================
-
-        //Комманды
-        public ICommand BreakTheFlightCommand { get; set; }
-        private ICommand PlaneTouchedCommand { get; set; }
-        private ICommand GameIsOverCommand { get; set; }
-
-        //============================================
-        //============================================
         //============================================
 
         //Размеры приложения
@@ -71,6 +62,15 @@ namespace PlaneTrainer.ViewModels
             get => _gameHeight;
             set => SetProperty(ref _gameHeight, value);
         }
+
+        //============================================
+        //============================================
+        //============================================
+
+        //Комманды
+        public ICommand BreakTheFlightCommand { get; set; }
+        private ICommand PlaneTouchedCommand { get; set; }
+        private ICommand GameIsOverCommand { get; set; }
 
         //============================================
         //============================================
@@ -106,8 +106,12 @@ namespace PlaneTrainer.ViewModels
             TimerService.Tick += Tick;
             TimerService.Start();
         }
-
-        
+        //Нужен только для конструтора в редакторе
+        public FlightGameViewModel()
+        {
+            Title = "Текущий полет";
+            BreakTheFlightCommand = new RelayCommand(BreakTheFlight);
+        }
 
         //Основной игровой цикл
         private void Tick(object sender, EventArgs e)
@@ -260,16 +264,7 @@ namespace PlaneTrainer.ViewModels
 
         //============================================
 
-        //Нужен только для конструтора в редакторе
-        public FlightGameViewModel()
-        {
-            Title = "Текущий полет";
-            BreakTheFlightCommand = new RelayCommand(BreakTheFlight);
-        }
-
-        //============================================
-
-        //Обработчики комманд ICommand
+        //Обработчики комманд
         private void BreakTheFlight(object p)
         {
             navigationService.NavigateTo<MainViewModel>();
@@ -286,8 +281,5 @@ namespace PlaneTrainer.ViewModels
                 GameIsOverCommand.Execute(true);
             }
         }
-
-        
-
     }
 }

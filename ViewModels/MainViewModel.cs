@@ -12,15 +12,24 @@ namespace PlaneTrainer.ViewModels
 {
     internal class MainViewModel : ViewModelBase
     {
+        //комманды
         public ICommand ToFlightPageCommand { get; private set; }
         public ICommand ToPreviousFlightsPageCommand { get; private set; }
         public ICommand ToProfileCommand { get; private set; }
 
+        //==================================
+        //==================================
+        //==================================
 
+        //сервисы
         private INavigationService navigationService;
         private IUserDataService userDataService;
 
-        //Methods
+        //==================================
+        //==================================
+        //==================================
+
+        //методы
         public MainViewModel(INavigationService nav, IUserDataService ud) 
         {
             Title = "Главная страница";
@@ -32,6 +41,11 @@ namespace PlaneTrainer.ViewModels
             navigationService = nav;
         }
 
+        //==================================
+        //==================================
+        //==================================
+
+        //обработчики комманд
         private void ToProfile(object obj)
         {
             userDataService.ShowNeededMenu(navigationService);
