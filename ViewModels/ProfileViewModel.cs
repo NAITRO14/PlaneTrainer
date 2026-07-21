@@ -13,21 +13,33 @@ namespace PlaneTrainer.ViewModels
 {
     internal class ProfileViewModel : ViewModelBase
     {
-        public CurUserProfile Profile { get; private set; }
-
+        //Комманды
         public ICommand ToMainPageCommand { get; private set; }
+        public ICommand LogoutCommand { get; private set; }
 
+        //Сервисы
         private INavigationService navigationService;
         private IUserDataService userDataService;
+
+        //Значения
+        public CurUserProfile Profile { get; private set; }
         public ProfileViewModel(INavigationService nav, IUserDataService user)
         {
             Title = "Профиль текущего пользователя";
 
             navigationService = nav;
             userDataService = user;
+
             Profile = userDataService.CurrentUser;
 
             ToMainPageCommand = new RelayCommand(ToMainPage);
+            LogoutCommand = new RelayCommand(Logout);
+        }
+
+        private void Logout(object obj)
+        {
+            userDataService.QuitAccount();
+            navigationService.NavigateTo<MainViewModel>();
         }
 
         private void ToMainPage(object obj)

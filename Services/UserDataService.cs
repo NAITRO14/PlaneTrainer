@@ -1,4 +1,5 @@
-﻿using PlaneTrainer.Models;
+﻿using PlaneTrainer.Exeptions;
+using PlaneTrainer.Models;
 using PlaneTrainer.ViewModels;
 using System;
 using System.Collections.Generic;
@@ -19,16 +20,9 @@ namespace PlaneTrainer.Services
             CurrentUser.AddFlight(flight);
         }
 
-        public void CreateEmptyUser(string _login, string _password)
+        public void CreateEmptyUser(string _login, string _password, string _passAgain)
         {
-            if (CurrentUser != null)
-            {
-                var res = MessageBox.Show("Сессия активна. Продолжить создание нового аккаунта?", "Создание нового порльзователя", MessageBoxButton.YesNo, MessageBoxImage.Asterisk);
-                if (res == MessageBoxResult.No) return;
-            }
-
-            SaveUserData();
-
+            if (_password != _passAgain) throw new PasswordIsIncorrectException("Введенные пароли не совпадают");
             CurrentUser = new CurUserProfile()
             {
                 Login = _login,
@@ -37,7 +31,6 @@ namespace PlaneTrainer.Services
             };
 
             SaveUserData();
-            MessageBox.Show($"Новый пользователь успешно зарегистрирован!");
         }
 
         public void QuitAccount()
@@ -95,13 +88,18 @@ namespace PlaneTrainer.Services
             string profile = Path.Combine(GetUsersFolder(), $"{login}.json");
             if (File.Exists(profile))
             {
-                CurrentUser = JsonSerializer.Deserialize<CurUserProfile>(File.ReadAllText(profile));
+                CurUserProfile tmpU = JsonSerializer.Deserialize<CurUserProfile>(File.ReadAllText(profile));
+                if (tmpU.Password != Pass)
+                {
+                    throw new PasswordIsIncorrectException("Введен неверный пароль");
+                }
+                CurrentUser = tmpU;
             }
             else
             {
-                MessageBox.Show("Пользователь не найден!");
+                throw new UserNotFoundException(login);
             }
-
+            
         }
     }
 }

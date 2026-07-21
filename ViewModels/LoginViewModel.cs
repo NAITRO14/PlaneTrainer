@@ -1,4 +1,5 @@
 ﻿using PlaneTrainer.Commands;
+using PlaneTrainer.Exeptions;
 using PlaneTrainer.Services;
 using System;
 using System.Collections.Generic;
@@ -49,9 +50,20 @@ namespace PlaneTrainer.ViewModels
 
         private void Login(object obj)
         {
-            userDataService.Login(tmpUser.Login, tmpUser.Password);
-
-            MessageBox.Show($"Выполнен вход как {tmpUser.Login}");
+            try
+            {
+                userDataService.Login(tmpUser.Login, tmpUser.Password);
+                navigationService.NavigateTo<MainViewModel>();
+                MessageBox.Show($"Выполнен вход как {tmpUser.Login}");
+            }
+            catch (UserNotFoundException e)
+            {
+                MessageBox.Show($"Не удалось найти пользователя с именем {e.Message}");
+            }
+            catch ( PasswordIsIncorrectException e)
+            {
+                MessageBox.Show(e.Message);
+            }
         }
 
         //==================================

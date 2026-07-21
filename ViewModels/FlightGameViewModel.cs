@@ -265,6 +265,7 @@ namespace PlaneTrainer.ViewModels
         private void BreakTheFlight(object p)
         {
             navigationService.NavigateTo<MainViewModel>();
+            TimerService.Stop();
         }
         private void StopTheFlight(object p)
         {

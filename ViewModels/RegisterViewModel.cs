@@ -1,4 +1,5 @@
 ﻿using PlaneTrainer.Commands;
+using PlaneTrainer.Exeptions;
 using PlaneTrainer.Models;
 using PlaneTrainer.Services;
 using System;
@@ -71,20 +72,55 @@ namespace PlaneTrainer.ViewModels
         //Методы
         private void RegisterUser(object obj)
         {
-            if (string.IsNullOrEmpty(tmpUser.Login) ||
-                string.IsNullOrEmpty(tmpUser.Password) ||
-                string.IsNullOrEmpty(tmpUser.PasswordAgain))
+            try
             {
-                MessageBox.Show($"Все поля должны быть заполнены!"); return;
-            }
+                if (string.IsNullOrEmpty(tmpUser.Login)) throw new IncorrectDataException("LoginIsEmpty");
+                if (string.IsNullOrEmpty(tmpUser.Password)) throw new IncorrectDataException("PassIsEmpty");
+                if (string.IsNullOrEmpty(tmpUser.PasswordAgain)) throw new IncorrectDataException("PassAgainIsEmpty");
 
-            if (tmpUser.Password != tmpUser.PasswordAgain)
+                //if (string.IsNullOrEmpty(tmpUser.Login) ||
+                //string.IsNullOrEmpty(tmpUser.Password) ||
+                //string.IsNullOrEmpty(tmpUser.PasswordAgain))
+                //{
+                //    MessageBox.Show($"Все поля должны быть заполнены!"); return;
+                //}
+
+                if (tmpUser.Password != tmpUser.PasswordAgain)
+                {
+                    MessageBox.Show($"Пароли не совпадают!"); return;
+                }
+
+                userDataService.CreateEmptyUser(tmpUser.Login, tmpUser.Password, tmpUser.PasswordAgain);
+
+                navigationService.NavigateTo<MainViewModel>();
+
+                MessageBox.Show($"Новый пользователь успешно зарегистрирован!");
+            }
+            catch (PasswordIsIncorrectException e)
             {
-                MessageBox.Show($"Пароли не совпадают!"); return;
+                MessageBox.Show(e.Message);
             }
-
-            userDataService.CreateEmptyUser(tmpUser.Login, tmpUser.Password);
-
+            catch (IncorrectDataException e)
+            {
+                switch (e.Message)
+                {
+                    case "LoginIsEmpty":
+                        {
+                            MessageBox.Show("Вы не ввели логин");
+                            break;
+                        }
+                    case "PassIsEmpty":
+                        {
+                            MessageBox.Show("Вы не ввели пароль");
+                            break;
+                        }
+                    case "PassAgainIsEmpty":
+                        {
+                            MessageBox.Show("Вы не ввели подтверждение пароля");
+                            break;
+                        }
+                }
+            }
         }
         private void ToLoginPage(object obj)
         {
