@@ -69,28 +69,39 @@
         <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition/>
-                <ColumnDefinition Width="8*"/>
-                <ColumnDefinition Width="8*"/>
-                <ColumnDefinition Width="8*"/>
-                <ColumnDefinition Width="8*"/>
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition />
+
             </Grid.ColumnDefinitions>
 
             <!--====================================-->
-            <Rectangle x:Name="MenuBackground" Grid.ColumnSpan="5" Fill="#FF2CFF9A"/>
+            <Rectangle x:Name="MenuBackground" Grid.ColumnSpan="7" Fill="#FF2CFF9A"/>
 
             <Viewbox Stretch="Uniform" Margin="5,10,5,10" Grid.ColumnSpan="2">
                 <Button Content="Стоп" Command="{Binding BreakTheFlightCommand}" />
             </Viewbox>
 
             <Viewbox Stretch="Uniform" Grid.Column="2" Margin="20,0,20,0">
-                <Button Content="Рекомендация высоты"/>
+                <Button Content="{Binding dispatcher.RecomendedSpeed}"/> 
             </Viewbox>
 
             <Viewbox Stretch="Uniform" Grid.Column="3" Margin="20,0,20,0">
-                <Button Content="Рекомендация скорости" />
+                <Button Content="{Binding dispatcher.RecomendedHeight}" />
             </Viewbox>
 
             <Viewbox Stretch="Uniform" Grid.Column="4" Margin="20,0,20,0">
+                <Button Content="{Binding plane.X}"/>
+            </Viewbox>
+
+            <Viewbox Stretch="Uniform" Grid.Column="5" Margin="20,0,20,0">
+                <Button Content="{Binding plane.Y}" />
+            </Viewbox>
+
+            <Viewbox Stretch="Uniform" Grid.Column="6" Margin="20,0,20,0">
                 <Button Content="{Binding flight.LeftFootage}"/>
             </Viewbox>
         </Grid>

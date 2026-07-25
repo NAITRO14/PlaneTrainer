@@ -41,16 +41,16 @@ namespace PlaneTrainer.Models
             }
             return false;
         }
-
-        
     }
 
     internal class Environment
     {
+        //События
+        public EventHandler EnvironmentChanged;
+
         //Значения
         private Random rand = new Random();
-        private SafeZone sf {  get; set; }
-
+        public SafeZone sf {  get; private set; }
         //Сервисы
         private IGameTimerService timer;
 
@@ -58,7 +58,7 @@ namespace PlaneTrainer.Models
         public Environment(IGameTimerService t)
         {
             timer = t;
-            timer.Interval = 10_000;
+            timer.Interval = 20_000;
             timer.Tick += UpdateZones;
             timer.Start();
 
@@ -79,13 +79,13 @@ namespace PlaneTrainer.Models
             start.Y = rand.Next(0, Convert.ToInt32(MainWindow.myHeight));
             end.Y = rand.Next(Convert.ToInt32(start.Y), Convert.ToInt32(MainWindow.myHeight));
 
-            while (end.X - start.X < 200 && end.X - start.X > 500)
+            while (end.X - start.X < MainWindow.myWidth * 0.3 && end.X - start.X > MainWindow.myWidth * 0.4 && end.X > MainWindow.myWidth)
             {
                 start.X = rand.Next(0, Convert.ToInt32(MainWindow.myWidth));
                 end.X = rand.Next(Convert.ToInt32(start.X), Convert.ToInt32(MainWindow.myWidth));
             }
 
-            while (end.Y - start.Y < 200 && end.Y - start.Y > 400)
+            while (end.Y - start.Y < MainWindow.myHeight * 0.3 && end.Y - start.Y > MainWindow.myHeight * 0.4 && end.Y > MainWindow.myHeight)
             {
                 start.Y = rand.Next(0, Convert.ToInt32(MainWindow.myHeight));
                 end.Y = rand.Next(Convert.ToInt32(start.Y), Convert.ToInt32(MainWindow.myHeight));
@@ -94,6 +94,7 @@ namespace PlaneTrainer.Models
             sf.Start = start;
             sf.End = end;
 
+            EnvironmentChanged?.Invoke(this, EventArgs.Empty);
             Debug.WriteLine($"XS {start.X} | XE {end.X} | YS {start.Y} | YE {end.Y}");
             //MessageBox.Show($"XS {start.X} | XE {end.X} | YS {start.Y} | YE {end.Y}");
         }
@@ -109,7 +110,7 @@ namespace PlaneTrainer.Models
                         tmp.X = MainWindow.myWidth;
                         tmp.Y = rand.Next(0, Convert.ToInt32(MainWindow.myHeight));
 
-                        while(sf.isInSafeZone(tmp))
+                        while(sf.isInSafeZone(new Point() { X = tmp.X, Y = tmp.Y - obs.Height }))
                         {
                             tmp.Y = rand.Next(0, Convert.ToInt32(MainWindow.myHeight));
                         }
@@ -120,7 +121,7 @@ namespace PlaneTrainer.Models
                         tmp.X = rand.Next(0, Convert.ToInt32(MainWindow.myWidth));
                         tmp.Y = 0 - obs.Height;
 
-                        while (sf.isInSafeZone(tmp))
+                        while (sf.isInSafeZone(new Point() { X = tmp.X - obs.Width, Y = tmp.Y }))
                         {
                             tmp.X = rand.Next(0, Convert.ToInt32(MainWindow.myWidth));
                         }

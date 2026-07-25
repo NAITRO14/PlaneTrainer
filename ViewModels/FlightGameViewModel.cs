@@ -39,6 +39,13 @@ namespace PlaneTrainer.ViewModels
         }
         private Models.Environment env;
 
+        private Dispatcher _dispatcher;
+        public Dispatcher dispatcher 
+        { 
+            get => _dispatcher;
+            private set => SetProperty(ref _dispatcher, value);
+        }
+
         
         public Plane plane { get; private set; }
         public CurFlightData flight {  get; set; }
@@ -84,7 +91,11 @@ namespace PlaneTrainer.ViewModels
             Title = "Текущий полет";
 
             //Установка знаечний
+            
+
             env = ser.GetRequiredService<Models.Environment>();
+            dispatcher = new Dispatcher(plane, env);
+
             _obstacles = new ObservableCollection<Obstacle>();
 
             SetFlightParams(_dif);
@@ -99,8 +110,9 @@ namespace PlaneTrainer.ViewModels
 
             navigationService = nav;
             flight.GameSpeed = 10;
-            
 
+            
+            
             //Команды
             BreakTheFlightCommand = new RelayCommand(BreakTheFlight);
             PlaneTouchedCommand = new RelayCommand(PlaneTouchedHandler);
