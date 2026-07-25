@@ -14,11 +14,11 @@
     <Grid>
         <!--Разметка-->
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="0.3*"/>
             <ColumnDefinition/>
             <ColumnDefinition/>
             <ColumnDefinition/>
-            <ColumnDefinition Width="0.25*"/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition/>
@@ -48,7 +48,7 @@
                 <!--Пресет для препятсвия-->
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Rectangle Fill="Red" Width="{Binding Width}" Height="{Binding Height}"/>
+                        <Rectangle Fill="{Binding Color}" Width="{Binding Width}" Height="{Binding Height}"/>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
 

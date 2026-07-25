@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PlaneTrainer.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,6 +9,10 @@ namespace PlaneTrainer.Models
 {
     internal class CurFlightData : ModelBase
     {
+
+        public int GameSpeed { get; set; }
+        public Diffs dif { get; set; }
+
         //Метраж(нужно пролететь)
         private int _footage;
         public int Footage

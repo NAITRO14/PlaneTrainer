@@ -6,6 +6,7 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Media.Media3D;
 
 //Идея будущего игры:
 //чтобы заставлять игрока менять скорость, сверху будут лететь случайно блоки.
@@ -36,10 +37,9 @@ namespace PlaneTrainer.ViewModels
             set => SetProperty(ref _obstacles, value);
         }
 
-
-        public Diffs dif { get; private set; }
+        
         public Plane plane { get; private set; }
-        public CurFlightData flight {  get; private set; }
+        public CurFlightData flight {  get; set; }
 
         //============================================
 
@@ -83,7 +83,7 @@ namespace PlaneTrainer.ViewModels
 
             //Установка знаечний
             _obstacles = new ObservableCollection<Obstacle>();
-            this.dif = _dif;
+            flight.dif = _dif;
             SetFlightParams();
             plane = new Plane()
             {
@@ -93,6 +93,7 @@ namespace PlaneTrainer.ViewModels
                 W = GameWidth * 0.03
             };
             navigationService = nav;
+            flight.GameSpeed = 10;
             
 
             //Команды
@@ -118,37 +119,17 @@ namespace PlaneTrainer.ViewModels
         {
             UpdatePosition();
             CheckIfCrushed();
+            flight.CurFootage += flight.GameSpeed;
+            TryToSpawnObstacles();
+            UpdateObstacles();
+        }
 
-            flight.CurFootage += 5;
-
-            //шанс 0.1, что препятствие появится
-            int crt = rand.Next(0, 10);
-            if (crt == 1)
-            {
-                double height = (rand.NextDouble() + 1) * GameHeight * 0.05;
-                Obstacles.Add(new Obstacle()
-                {
-                    Width = (rand.NextDouble() + 1) * GameWidth * 0.05,
-                    Height = height,
-                    X = GameWidth,
-                    Y = rand.Next(0, Convert.ToInt32(GameHeight - MenuBackgroundHeight - height)),
-                    isActive = true,
-                });
-            }
-
+        private void UpdateObstacles()
+        {
             //Обновить позиции препятсвий
             foreach (var obstacle in Obstacles)
             {
-                if (obstacle.X + obstacle.Width - 10 > 0)
-                {
-                    Debug.WriteLine($"Old: {obstacle.X}, New: {obstacle.X - 20}");
-                    obstacle.X -= 5;
-                    var first = Obstacles[0];
-                }
-                else
-                {
-                    obstacle.isActive = false;
-                }
+                obstacle.OnTick(flight.GameSpeed);
             }
 
             //Удалить ушедшие
@@ -160,6 +141,41 @@ namespace PlaneTrainer.ViewModels
                 }
             }
         }
+
+        private void TryToSpawnObstacles()
+        {
+            double height = (rand.NextDouble() + 1) * GameHeight * 0.05;
+            double width = (rand.NextDouble() + 1) * GameWidth * 0.05;
+
+            //шанс 0.1, что препятствие появится
+            int crt = rand.Next(0, 10);
+            if (crt == 1)
+            {
+                Obstacles.Add(new Obstacle()
+                {
+                    Width = width,
+                    Height = height,
+                    X = GameWidth,
+                    Y = rand.Next(0, Convert.ToInt32(GameHeight - MenuBackgroundHeight - height)),
+                    Orientation = 'H',
+                    isActive = true,
+                });
+            }
+
+            if(crt == 2)
+            {
+                Obstacles.Add(new Obstacle()
+                {
+                    Width = width,
+                    Height = height,
+                    X = rand.Next(0, Convert.ToInt32(GameWidth - width)),
+                    Y = 0 - height,
+                    Orientation = 'V',
+                    isActive = true,
+                });
+            }
+        }
+
         private void UpdatePosition()
         {
             if (Keyboard.IsKeyDown(Key.Up))
@@ -236,7 +252,7 @@ namespace PlaneTrainer.ViewModels
         {
             int _footage = 0;
 
-            switch (dif)
+            switch (flight.dif)
             {
                 case Diffs.Easy:
                     {

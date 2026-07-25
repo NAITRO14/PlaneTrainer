@@ -9,6 +9,26 @@ namespace PlaneTrainer.Models
 {
     internal class Obstacle : ModelBase
     {
+        //Свойства
+        public char Orientation { get; set; }
+        //============
+
+        public string Color
+        {
+            get
+            {
+                if (Orientation == 'V')
+                {
+                    return "Orange";
+                }
+                else
+                {
+                    return "Red";
+                }
+            }
+        }
+
+
         private double _x;
         public double X
         {
@@ -42,6 +62,38 @@ namespace PlaneTrainer.Models
         {
             get => _isActive;
             set => SetProperty(ref _isActive, value);
+        }
+
+        //Методы
+        public void OnTick(int speed)
+        {
+            switch (Orientation)
+            {
+                case 'V':
+                    {
+                        if (Y + 10 < MainWindow.myHeight)
+                        {
+                            Y += speed; //идет вниз
+                        }
+                        else
+                        {
+                            isActive = false;
+                        }
+                        break;
+                    }
+                case 'H':
+                    {
+                        if (X + Width - 10 > 0)
+                        {
+                            X -= speed; //идет влево
+                        }
+                        else
+                        {
+                            isActive = false;
+                        }
+                        break;
+                    }
+            }
         }
     }
 }
