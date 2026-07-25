@@ -1,4 +1,5 @@
-﻿using PlaneTrainer.Commands;
+﻿using Microsoft.Extensions.DependencyInjection;
+using PlaneTrainer.Commands;
 using PlaneTrainer.Models;
 using PlaneTrainer.Services;
 using System;
@@ -36,6 +37,7 @@ namespace PlaneTrainer.ViewModels
             get => _obstacles;
             set => SetProperty(ref _obstacles, value);
         }
+        private Models.Environment env;
 
         
         public Plane plane { get; private set; }
@@ -77,14 +79,16 @@ namespace PlaneTrainer.ViewModels
         //============================================
 
         //Методы
-        public FlightGameViewModel(INavigationService nav, Diffs _dif, IGameTimerService timer)
+        public FlightGameViewModel(INavigationService nav, Diffs _dif, IGameTimerService timer, IServiceProvider ser)
         {
             Title = "Текущий полет";
 
             //Установка знаечний
+            env = ser.GetRequiredService<Models.Environment>();
             _obstacles = new ObservableCollection<Obstacle>();
-            flight.dif = _dif;
-            SetFlightParams();
+
+            SetFlightParams(_dif);
+
             plane = new Plane()
             {
                 X = 10,
@@ -92,6 +96,7 @@ namespace PlaneTrainer.ViewModels
                 H = GameWidth * 0.03,
                 W = GameWidth * 0.03
             };
+
             navigationService = nav;
             flight.GameSpeed = 10;
             
@@ -148,31 +153,33 @@ namespace PlaneTrainer.ViewModels
             double width = (rand.NextDouble() + 1) * GameWidth * 0.05;
 
             //шанс 0.1, что препятствие появится
-            int crt = rand.Next(0, 10);
+            int crt = rand.Next(0, 5);
             if (crt == 1)
-            {
-                Obstacles.Add(new Obstacle()
+            {            
+                Obstacle obs = new Obstacle()
                 {
                     Width = width,
                     Height = height,
-                    X = GameWidth,
-                    Y = rand.Next(0, Convert.ToInt32(GameHeight - MenuBackgroundHeight - height)),
                     Orientation = 'H',
                     isActive = true,
-                });
+                };
+                env.GetObstaclePos(obs);
+
+                Obstacles.Add(obs);
             }
 
             if(crt == 2)
             {
-                Obstacles.Add(new Obstacle()
+                Obstacle obs = new Obstacle()
                 {
                     Width = width,
                     Height = height,
-                    X = rand.Next(0, Convert.ToInt32(GameWidth - width)),
-                    Y = 0 - height,
                     Orientation = 'V',
                     isActive = true,
-                });
+                };
+                env.GetObstaclePos(obs);
+
+                Obstacles.Add(obs);
             }
         }
 
@@ -248,11 +255,11 @@ namespace PlaneTrainer.ViewModels
                 }
             }
         }
-        private void SetFlightParams()
+        private void SetFlightParams(Diffs _dif)
         {
             int _footage = 0;
 
-            switch (flight.dif)
+            switch (_dif)
             {
                 case Diffs.Easy:
                     {
@@ -275,6 +282,7 @@ namespace PlaneTrainer.ViewModels
             {
                 Footage = _footage,
                 CurFootage = 0,
+                dif = _dif,
             };
         }
 

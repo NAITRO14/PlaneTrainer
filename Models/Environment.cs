@@ -1,0 +1,139 @@
+﻿using PlaneTrainer.Services;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+
+namespace PlaneTrainer.Models
+{
+    internal class Point
+    {
+        public double X { get; set; }
+        public double Y { get; set; }
+
+        public double Distance(Point other)
+        {
+            if (other == null)
+                throw new ArgumentNullException(nameof(other));
+
+            double dx = X - other.X;
+            double dy = Y - other.Y;
+
+            return Math.Sqrt(dx * dx + dy * dy);
+        }
+    }
+
+    internal class SafeZone
+    {
+        public Point Start { get; set; }
+        public Point End { get; set; }
+
+        public bool isInSafeZone(Point p)
+        {
+            if (p.Y > Start.Y && p.Y < End.Y 
+                || p.X > Start.X && p.X < End.X)
+            {
+                return true;
+            }
+            return false;
+        }
+
+        
+    }
+
+    internal class Environment
+    {
+        //Значения
+        private Random rand = new Random();
+        private SafeZone sf {  get; set; }
+
+        //Сервисы
+        private IGameTimerService timer;
+
+
+        public Environment(IGameTimerService t)
+        {
+            timer = t;
+            timer.Interval = 10_000;
+            timer.Tick += UpdateZones;
+            timer.Start();
+
+            sf = new SafeZone();
+
+            UpdateZones(null, null);
+        }
+
+        private void UpdateZones(object sender, EventArgs e)
+        {
+            Debug.WriteLine("Updated Zone");
+            Point start = new Point();
+            Point end = new Point();
+
+            start.X = rand.Next(0, Convert.ToInt32(MainWindow.myWidth));
+            end.X = rand.Next(Convert.ToInt32(start.X), Convert.ToInt32(MainWindow.myWidth));
+
+            start.Y = rand.Next(0, Convert.ToInt32(MainWindow.myHeight));
+            end.Y = rand.Next(Convert.ToInt32(start.Y), Convert.ToInt32(MainWindow.myHeight));
+
+            while (end.X - start.X < 200 && end.X - start.X > 500)
+            {
+                start.X = rand.Next(0, Convert.ToInt32(MainWindow.myWidth));
+                end.X = rand.Next(Convert.ToInt32(start.X), Convert.ToInt32(MainWindow.myWidth));
+            }
+
+            while (end.Y - start.Y < 200 && end.Y - start.Y > 400)
+            {
+                start.Y = rand.Next(0, Convert.ToInt32(MainWindow.myHeight));
+                end.Y = rand.Next(Convert.ToInt32(start.Y), Convert.ToInt32(MainWindow.myHeight));
+            }
+
+            sf.Start = start;
+            sf.End = end;
+
+            Debug.WriteLine($"XS {start.X} | XE {end.X} | YS {start.Y} | YE {end.Y}");
+            //MessageBox.Show($"XS {start.X} | XE {end.X} | YS {start.Y} | YE {end.Y}");
+        }
+
+        public Point GetObstaclePos(Obstacle obs)
+        {
+            Point tmp = new Point();
+
+            switch (obs.Orientation)
+            {
+                case 'H':
+                    {
+                        tmp.X = MainWindow.myWidth;
+                        tmp.Y = rand.Next(0, Convert.ToInt32(MainWindow.myHeight));
+
+                        while(sf.isInSafeZone(tmp))
+                        {
+                            tmp.Y = rand.Next(0, Convert.ToInt32(MainWindow.myHeight));
+                        }
+                        break;
+                    }
+                case 'V':
+                    {
+                        tmp.X = rand.Next(0, Convert.ToInt32(MainWindow.myWidth));
+                        tmp.Y = 0 - obs.Height;
+
+                        while (sf.isInSafeZone(tmp))
+                        {
+                            tmp.X = rand.Next(0, Convert.ToInt32(MainWindow.myWidth));
+                        }
+                        break;
+                    }
+            }
+
+            obs.X = tmp.X; 
+            obs.Y = tmp.Y;
+            Debug.WriteLine($"Object spawned at: X {tmp.X} | Y {tmp.Y}");
+
+            return tmp;
+        }
+
+    }
+}
