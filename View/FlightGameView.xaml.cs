@@ -1,18 +1,9 @@
-﻿using PlaneTrainer.ViewModels;
+﻿using PlaneTrainer.Services;
+using PlaneTrainer.ViewModels;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+
 
 namespace PlaneTrainer.View
 {
@@ -21,9 +12,35 @@ namespace PlaneTrainer.View
     /// </summary>
     public partial class FlightGameView : UserControl
     {
+        private WPFTimer t = new WPFTimer();
         public FlightGameView()
         {
             InitializeComponent();
+
+            t.Interval = 3_000;
+            t.Tick += HidePlusBox;
+
+            DataContextChanged += OnDataContextChanged;
+        }
+
+        private void OnDataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (DataContext is FlightGameViewModel vm)
+            {
+                vm.dispatcher.RecomendationWasFollowed += ShowPlusBox;
+            }
+        }
+
+        private void ShowPlusBox(object sender, EventArgs e)
+        {
+            PlusScoreBlock.Visibility = Visibility.Visible;
+            t.Start();
+        }
+
+        private void HidePlusBox(object sender, EventArgs e)
+        {
+            PlusScoreBlock.Visibility = Visibility.Hidden;
+            t.Stop();
         }
 
         private void UserControl_SizeChanged(object sender, SizeChangedEventArgs e)

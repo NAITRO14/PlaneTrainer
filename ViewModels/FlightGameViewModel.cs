@@ -91,10 +91,8 @@ namespace PlaneTrainer.ViewModels
             Title = "Текущий полет";
 
             //Установка знаечний
-            
-
             env = ser.GetRequiredService<Models.Environment>();
-            dispatcher = new Dispatcher(plane, env);
+            
 
             _obstacles = new ObservableCollection<Obstacle>();
 
@@ -108,11 +106,12 @@ namespace PlaneTrainer.ViewModels
                 W = GameWidth * 0.03
             };
 
+            dispatcher = new Dispatcher(plane, env);
+            dispatcher.RecomendationWasFollowed += PlusScore;
+
             navigationService = nav;
             flight.GameSpeed = 10;
 
-            
-            
             //Команды
             BreakTheFlightCommand = new RelayCommand(BreakTheFlight);
             PlaneTouchedCommand = new RelayCommand(PlaneTouchedHandler);
@@ -124,6 +123,12 @@ namespace PlaneTrainer.ViewModels
             TimerService.Tick += Tick;
             TimerService.Start();
         }
+
+        private void PlusScore(object sender, EventArgs e)
+        {
+            flight.Score += 10;
+        }
+
         //Нужен только для конструтора в редакторе
         public FlightGameViewModel()
         {

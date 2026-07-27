@@ -3,12 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace PlaneTrainer.Models
 {
     internal class Dispatcher : ModelBase
     {
         //Значения
+        public event EventHandler RecomendationWasFollowed;
         private Environment env;
         public Plane plane;
 
@@ -37,7 +39,25 @@ namespace PlaneTrainer.Models
         }
         private void OnEnvironmentChanged(object sender, EventArgs e)
         {
+            if (IsPlaneAtSF())
+            {
+                //MessageBox.Show("Рекомендация соблюдена");
+                RecomendationWasFollowed?.Invoke(this, null);
+            }
+            else
+            {
+                MessageBox.Show("Рекомендация не соблюдена");
+            }
             CalculateNewRecomends();
+        }
+        private bool IsPlaneAtSF()
+        {
+            if (plane.X > RecomendedSpeed - MainWindow.myWidth * 0.05 && plane.X < RecomendedSpeed + MainWindow.myWidth * 0.05
+                && plane.Y > RecomendedHeight - MainWindow.myHeight * 0.05 && plane.Y < RecomendedHeight + MainWindow.myHeight * 0.05)
+            {
+                return true;
+            }
+            return false;
         }
 
         private void CalculateNewRecomends()

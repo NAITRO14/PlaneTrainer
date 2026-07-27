@@ -85,25 +85,94 @@
                 <Button Content="Стоп" Command="{Binding BreakTheFlightCommand}" />
             </Viewbox>
 
-            <Viewbox Stretch="Uniform" Grid.Column="2" Margin="20,0,20,0">
-                <Button Content="{Binding dispatcher.RecomendedSpeed}"/> 
+
+
+            <Viewbox Stretch="Uniform" Grid.Column="2">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Рек. Скорость" Grid.Row="0"/>
+                    <Button Grid.Row="1" Content="{Binding dispatcher.RecomendedSpeed, StringFormat='Рек. скорость: {0} км/ч'}"/>
+                </Grid>
             </Viewbox>
 
-            <Viewbox Stretch="Uniform" Grid.Column="3" Margin="20,0,20,0">
-                <Button Content="{Binding dispatcher.RecomendedHeight}" />
+            <Viewbox Stretch="Uniform" Grid.Column="3">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Рек. Высота" Grid.Row="0"/>
+                    <Button Grid.Row="1" Content="{Binding dispatcher.RecomendedHeight}"/>
+                </Grid>
             </Viewbox>
 
-            <Viewbox Stretch="Uniform" Grid.Column="4" Margin="20,0,20,0">
-                <Button Content="{Binding plane.X}"/>
+            <Viewbox Stretch="Uniform" Grid.Column="4">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Моя скорость" Grid.Row="0"/>
+                    <Button Grid.Row="1" Content="{Binding plane.X}"/>
+                </Grid>
             </Viewbox>
 
-            <Viewbox Stretch="Uniform" Grid.Column="5" Margin="20,0,20,0">
-                <Button Content="{Binding plane.Y}" />
+            <Viewbox Stretch="Uniform" Grid.Column="5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Моя высота" Grid.Row="0"/>
+                    <Button Grid.Row="1" Content="{Binding plane.Y}"/>
+                </Grid>
             </Viewbox>
 
-            <Viewbox Stretch="Uniform" Grid.Column="6" Margin="20,0,20,0">
-                <Button Content="{Binding flight.LeftFootage}"/>
+            <Viewbox Stretch="Uniform" Grid.Column="6">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Осталось лететь" Grid.Row="0"/>
+                    <Button Grid.Row="1" Content="{Binding flight.LeftFootage}"/>
+                </Grid>
             </Viewbox>
+
+        </Grid>
+
+        <Grid Grid.Column="4">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <Grid x:Name="PlusScoreBlock" Grid.Row="0" Visibility="Hidden">
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+
+                <Rectangle Fill="Green" Grid.RowSpan="2"/>
+                
+                <TextBlock Grid.Row="0" Text="Соблюдение рекомендации"/>
+                <TextBlock Grid.Row="1" Text="+ 10 очков" TextAlignment="Center"/>
+                
+            </Grid>
+            
         </Grid>
     </Grid>
 </UserControl>

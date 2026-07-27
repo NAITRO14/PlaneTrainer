@@ -13,6 +13,13 @@ namespace PlaneTrainer.Models
         public int GameSpeed { get; set; }
         public Diffs dif { get; set; }
 
+        private int _score;
+        public int Score 
+        { 
+            get => _score; 
+            set => SetProperty(ref _score, value); 
+        }
+
         //Метраж(нужно пролететь)
         private int _footage;
         public int Footage
