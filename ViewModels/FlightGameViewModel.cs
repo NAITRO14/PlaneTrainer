@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using PlaneTrainer.Commands;
+using PlaneTrainer.Exeptions;
 using PlaneTrainer.Models;
 using PlaneTrainer.Services;
 using System;
@@ -22,9 +23,10 @@ namespace PlaneTrainer.ViewModels
     internal class FlightGameViewModel : ViewModelBase
     {
         //Сервисы
-        private IGameTimerService TimerService;
+        private readonly IGameTimerService TimerService;
         private readonly Random rand = new Random();
         private readonly INavigationService navigationService;
+        private readonly IUserDataService userDataService;
 
         //============================================
         //============================================
@@ -86,18 +88,19 @@ namespace PlaneTrainer.ViewModels
         //============================================
 
         //Методы
-        public FlightGameViewModel(INavigationService nav, Diffs _dif, IGameTimerService timer, IServiceProvider ser)
+        public FlightGameViewModel(INavigationService nav, Diffs _dif, IGameTimerService timer, IServiceProvider ser, IUserDataService us)
         {
             Title = "Текущий полет";
 
-            //Установка знаечний
+            //Назначение сервисов
             env = ser.GetRequiredService<Models.Environment>();
-            
+            navigationService = nav;
+            TimerService = timer;
+            userDataService = us;
 
+            //Установка знаечний
             _obstacles = new ObservableCollection<Obstacle>();
-
             SetFlightParams(_dif);
-
             plane = new Plane()
             {
                 X = 10,
@@ -105,12 +108,12 @@ namespace PlaneTrainer.ViewModels
                 H = GameWidth * 0.03,
                 W = GameWidth * 0.03
             };
-
             dispatcher = new Dispatcher(plane, env);
-            dispatcher.RecomendationWasFollowed += PlusScore;
-
-            navigationService = nav;
             flight.GameSpeed = 10;
+
+            //Привязка событий
+            dispatcher.RecomendationWasFollowed += PlusScore;
+            flight.FlightEnded += EndTheFlight;
 
             //Команды
             BreakTheFlightCommand = new RelayCommand(BreakTheFlight);
@@ -118,10 +121,32 @@ namespace PlaneTrainer.ViewModels
             GameIsOverCommand = new RelayCommand(StopTheFlight);
 
             //Таймер
-            TimerService = timer;
             TimerService.Interval = 100;
             TimerService.Tick += Tick;
             TimerService.Start();
+        }
+
+        private void EndTheFlight(object sender, EventArgs e)
+        {
+            try
+            {
+                TimerService.Stop();
+                bool isLoose = flight.Footage >= flight.CurFootage;
+                FlightData newRecord = new FlightData()
+                {
+                    FlightDistance = flight.Footage,
+                    CoveredDistance = flight.CurFootage,
+                    IsFinished = isLoose,
+                    ScoreObtained = flight.Score,
+                };
+                userDataService.AddFlight(newRecord);
+                MessageBox.Show($"Полет завершен. Очки: {flight.Score}");
+            }
+            catch (UserNotFoundException ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            navigationService.NavigateTo<MainViewModel>();
         }
 
         private void PlusScore(object sender, EventArgs e)
@@ -166,6 +191,8 @@ namespace PlaneTrainer.ViewModels
 
         private void TryToSpawnObstacles()
         {
+            if (!flight.CanObsBeSpawned) return;
+
             double height = (rand.NextDouble() + 1) * GameHeight * 0.05;
             double width = (rand.NextDouble() + 1) * GameWidth * 0.05;
 
@@ -299,7 +326,7 @@ namespace PlaneTrainer.ViewModels
             {
                 Footage = _footage,
                 CurFootage = 0,
-                dif = _dif,
+                Dif = _dif,
             };
         }
 

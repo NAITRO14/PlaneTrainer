@@ -17,6 +17,11 @@ namespace PlaneTrainer.Services
 
         public void AddFlight(FlightData flight)
         {
+            if (CurrentUser == null)
+            {
+                throw new UserNotFoundException("Вы не выполнили вход. Прогресс будт потерян.");
+            }
+            
             CurrentUser.AddFlight(flight);
         }
 

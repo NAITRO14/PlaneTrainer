@@ -12,7 +12,7 @@ namespace PlaneTrainer.View
     /// </summary>
     public partial class FlightGameView : UserControl
     {
-        private WPFTimer t = new WPFTimer();
+        private readonly WPFTimer t = new WPFTimer();
         public FlightGameView()
         {
             InitializeComponent();

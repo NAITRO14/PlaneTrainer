@@ -9,9 +9,11 @@ namespace PlaneTrainer.Models
 {
     internal class CurFlightData : ModelBase
     {
+        public event EventHandler FlightEnded;
 
+        public bool CanObsBeSpawned = true;
         public int GameSpeed { get; set; }
-        public Diffs dif { get; set; }
+        public Diffs Dif { get; set; }
 
         private int _score;
         public int Score 
@@ -36,6 +38,16 @@ namespace PlaneTrainer.Models
             {
                 SetProperty(ref _curFootage, value);
                 LeftFootage = Footage - CurFootage;
+
+                if (LeftFootage < 300 && CanObsBeSpawned == true)
+                {
+                    CanObsBeSpawned = false;
+                }
+
+                if (LeftFootage < 0)
+                {
+                    FlightEnded?.Invoke(this, EventArgs.Empty);
+                }
             }
         }
 

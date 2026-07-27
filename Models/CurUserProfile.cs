@@ -22,9 +22,7 @@ namespace PlaneTrainer.Models
             set => SetProperty(ref _password, value);
         }
         public List<FlightData> Flights { get; set; }
-
         public CurUserProfile() { }
-
         public void AddFlight(FlightData flight)
         {
             if (flight != null)
