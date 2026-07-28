@@ -1,4 +1,5 @@
-﻿using PlaneTrainer.ViewModels;
+﻿using PlaneTrainer.Services;
+using PlaneTrainer.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -65,13 +66,13 @@ namespace PlaneTrainer.Models
         }
 
         //Методы
-        public void OnTick(int speed)
+        public void OnTick(int speed, DimensionsServise dims)
         {
             switch (Orientation)
             {
                 case 'V':
                     {
-                        if (Y + 10 < MainWindow.myHeight)
+                        if (Y + 10 < dims.ApplicationHeight)
                         {
                             Y += speed; //идет вниз
                         }

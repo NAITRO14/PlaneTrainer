@@ -37,14 +37,22 @@ namespace PlaneTrainer.Models
             set
             {
                 SetProperty(ref _curFootage, value);
-                LeftFootage = Footage - CurFootage;
 
+                if (Footage - CurFootage < 0)
+                {
+                    LeftFootage = 0;
+                }
+                else
+                {
+                    LeftFootage = Footage - CurFootage;
+                }
+                    
                 if (LeftFootage < 300 && CanObsBeSpawned == true)
                 {
                     CanObsBeSpawned = false;
                 }
 
-                if (LeftFootage < 0)
+                if (LeftFootage <= 0)
                 {
                     FlightEnded?.Invoke(this, EventArgs.Empty);
                 }

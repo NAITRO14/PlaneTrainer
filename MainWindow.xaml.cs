@@ -1,4 +1,5 @@
-﻿using PlaneTrainer.Services;
+﻿using Microsoft.Extensions.DependencyInjection;
+using PlaneTrainer.Services;
 using PlaneTrainer.ViewModels;
 using System;
 using System.Collections.Generic;
@@ -21,18 +22,23 @@ namespace PlaneTrainer
     /// </summary>
     public partial class MainWindow : Window
     {
-        internal static double myWidth {  get; set; }
-        internal static double myHeight { get; set; }
+        private DimensionsServise dimensionsServise { get; set; }
 
-        public MainWindow()
+        public MainWindow(IServiceProvider serv)
         {
             InitializeComponent();
+            dimensionsServise = serv.GetRequiredService<DimensionsServise>();
         }
 
         private void Window_SizeChanged(object sender, SizeChangedEventArgs e)
         {
-            myWidth = Width;
-            myHeight = Height;
+            dimensionsServise.ApplicationHeight = Height;
+            dimensionsServise.ApplicationWidth = Width;
+        }
+
+        private void Window_SizeChanged(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

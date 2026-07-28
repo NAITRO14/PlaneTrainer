@@ -41,6 +41,8 @@ namespace PlaneTrainer.ViewModels
             navigationService = nav;
         }
 
+        public MainViewModel() { Title = "Главная страница"; }
+
         //==================================
         //==================================
         //==================================

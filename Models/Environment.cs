@@ -1,4 +1,5 @@
-﻿using PlaneTrainer.Services;
+﻿using PlaneTrainer.MyEventArgs;
+using PlaneTrainer.Services;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -49,15 +50,22 @@ namespace PlaneTrainer.Models
         public EventHandler EnvironmentChanged;
 
         //Значения
-        private Random rand = new Random();
+        private readonly Random rand = new Random();
+        private bool IsProgramJustStarted = true;
         public SafeZone sf {  get; private set; }
+
+
         //Сервисы
-        private IGameTimerService timer;
+        private readonly IGameTimerService timer;
+        private readonly DimensionsServise dimensionsServise;
 
 
-        public Environment(IGameTimerService t)
+        public Environment(IGameTimerService t, DimensionsServise dims)
         {
+            dimensionsServise = dims;
             timer = t;
+
+
             timer.Interval = 20_000;
             timer.Tick += UpdateZones;
             timer.Start();
@@ -73,30 +81,36 @@ namespace PlaneTrainer.Models
             Point start = new Point();
             Point end = new Point();
 
-            start.X = rand.Next(0, Convert.ToInt32(MainWindow.myWidth));
-            end.X = rand.Next(Convert.ToInt32(start.X), Convert.ToInt32(MainWindow.myWidth));
-
-            start.Y = rand.Next(0, Convert.ToInt32(MainWindow.myHeight));
-            end.Y = rand.Next(Convert.ToInt32(start.Y), Convert.ToInt32(MainWindow.myHeight));
-
-            while (end.X - start.X < MainWindow.myWidth * 0.3 || end.X - start.X > MainWindow.myWidth * 0.4 || end.X > MainWindow.myWidth)
-            {
-                start.X = rand.Next(0, Convert.ToInt32(MainWindow.myWidth));
-                end.X = rand.Next(Convert.ToInt32(start.X), Convert.ToInt32(MainWindow.myWidth));
-            }
-
-            while (end.Y - start.Y < MainWindow.myHeight * 0.3 || end.Y - start.Y > MainWindow.myHeight * 0.4 || end.Y > MainWindow.myHeight - MainWindow.myHeight * 0.2)
-            {
-                start.Y = rand.Next(0, Convert.ToInt32(MainWindow.myHeight));
-                end.Y = rand.Next(Convert.ToInt32(start.Y), Convert.ToInt32(MainWindow.myHeight));
-            }
+            SetStartEnd(start, end);
 
             sf.Start = start;
             sf.End = end;
 
-            EnvironmentChanged?.Invoke(this, EventArgs.Empty);
-            Debug.WriteLine($"XS {start.X} | XE {end.X} | YS {start.Y} | YE {end.Y}");
-            //MessageBox.Show($"XS {start.X} | XE {end.X} | YS {start.Y} | YE {end.Y}");
+            EnvironmentChanged?.Invoke(this, new EnvironmentEventArgs() { IsProgramJustStarted = this.IsProgramJustStarted});
+
+            if(IsProgramJustStarted) IsProgramJustStarted = false; 
+        }
+
+        private void SetStartEnd(Point start, Point end)
+        {
+            start.X = rand.Next(0, Convert.ToInt32(dimensionsServise.ApplicationWidth));
+            end.X = rand.Next(Convert.ToInt32(start.X), Convert.ToInt32(dimensionsServise.ApplicationWidth));
+
+            start.Y = rand.Next(0, Convert.ToInt32(dimensionsServise.ApplicationHeight));
+            end.Y = rand.Next(Convert.ToInt32(start.Y), Convert.ToInt32(dimensionsServise.ApplicationHeight));
+
+            while (end.X - start.X < dimensionsServise.ApplicationWidth * 0.3 || end.X - start.X > dimensionsServise.ApplicationWidth * 0.4 || end.X > dimensionsServise.ApplicationWidth)
+            {
+                start.X = rand.Next(0, Convert.ToInt32(dimensionsServise.ApplicationWidth));
+                end.X = rand.Next(Convert.ToInt32(start.X), Convert.ToInt32(dimensionsServise.ApplicationWidth));
+            }
+
+            while (end.Y - start.Y < dimensionsServise.ApplicationHeight * 0.3 || end.Y - start.Y > dimensionsServise.ApplicationHeight * 0.4 || end.Y > dimensionsServise.ApplicationHeight - dimensionsServise.ApplicationHeight * 0.2)
+            {
+                start.Y = rand.Next(0, Convert.ToInt32(dimensionsServise.ApplicationHeight));
+                end.Y = rand.Next(Convert.ToInt32(start.Y), Convert.ToInt32(dimensionsServise.ApplicationHeight));
+            }
+
         }
 
         public Point GetObstaclePos(Obstacle obs)
@@ -107,23 +121,23 @@ namespace PlaneTrainer.Models
             {
                 case 'H':
                     {
-                        tmp.X = MainWindow.myWidth;
-                        tmp.Y = rand.Next(0, Convert.ToInt32(MainWindow.myHeight));
+                        tmp.X = dimensionsServise.ApplicationWidth;
+                        tmp.Y = rand.Next(0, Convert.ToInt32(dimensionsServise.ApplicationHeight));
 
                         while(ObstacleOverlapsSafeZone(obs, tmp.X, tmp.Y))
                         {
-                            tmp.Y = rand.Next(0, Convert.ToInt32(MainWindow.myHeight));
+                            tmp.Y = rand.Next(0, Convert.ToInt32(dimensionsServise.ApplicationHeight));
                         }
                         break;
                     }
                 case 'V':
                     {
-                        tmp.X = rand.Next(0, Convert.ToInt32(MainWindow.myWidth));
+                        tmp.X = rand.Next(0, Convert.ToInt32(dimensionsServise.ApplicationWidth));
                         tmp.Y = 0 - obs.Height;
 
                         while (ObstacleOverlapsSafeZone(obs, tmp.X, tmp.Y))
                         {
-                            tmp.X = rand.Next(0, Convert.ToInt32(MainWindow.myWidth));
+                            tmp.X = rand.Next(0, Convert.ToInt32(dimensionsServise.ApplicationWidth));
                         }
                         break;
                     }

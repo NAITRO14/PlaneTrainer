@@ -8,7 +8,7 @@
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=ViewModels:ShellViewModel, IsDesignTimeCreatable=True}"
         
-        Title="{Binding CurrentPage.Title}" Height="450" Width="800" WindowStartupLocation="CenterScreen" SizeChanged="Window_SizeChanged">
+        Title="{Binding CurrentPage.Title}" Height="450" Width="800" WindowStartupLocation="CenterScreen" SizeChanged="Window_SizeChanged" Loaded="Window_SizeChanged">
     
 
     <Grid>

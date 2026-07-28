@@ -34,7 +34,7 @@ namespace PlaneTrainer
             var navigator = serviceProvider.GetRequiredService<INavigationService>();
             navigator.NavigateTo<MainViewModel>();
 
-            var mainWindow = new MainWindow() { DataContext = Shell };
+            var mainWindow = new MainWindow(serviceProvider) { DataContext = Shell };
             MainWindow.Show();
         }
 
@@ -43,6 +43,7 @@ namespace PlaneTrainer
             services.AddSingleton<ShellViewModel>();
             services.AddSingleton<INavigationService,  NavigationService>();
             services.AddSingleton<IUserDataService, UserDataService>();
+            services.AddSingleton<DimensionsServise>();
             services.AddTransient<IGameTimerService, WPFTimer>();
             services.AddTransient<Models.Environment>();
 

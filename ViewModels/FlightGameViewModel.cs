@@ -8,15 +8,6 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Input;
-using System.Windows.Media.Media3D;
-
-//Идея будущего игры:
-//чтобы заставлять игрока менять скорость, сверху будут лететь случайно блоки.
-//чтобы заставлять игрока менять высоту, справа влево будут лететь блоки.
-
-//блоки должны не просто беспорядочно лететь, экран разделится на части, которые будут сейчас активны(блоки тут летят)
-//или неактивны(сейчас безопасны)
-//диспетчеры будут предлогать высоту и скорость по местам, где сейчас безопаснее всего
 
 namespace PlaneTrainer.ViewModels
 {
@@ -27,6 +18,7 @@ namespace PlaneTrainer.ViewModels
         private readonly Random rand = new Random();
         private readonly INavigationService navigationService;
         private readonly IUserDataService userDataService;
+        private readonly DimensionsServise dimensionsServise;
 
         //============================================
         //============================================
@@ -40,17 +32,21 @@ namespace PlaneTrainer.ViewModels
             set => SetProperty(ref _obstacles, value);
         }
         private Models.Environment env;
-
         private Dispatcher _dispatcher;
         public Dispatcher dispatcher 
         { 
             get => _dispatcher;
             private set => SetProperty(ref _dispatcher, value);
         }
+        public Plane Plane { get; private set; }
+        public CurFlightData Flight {  get; private set; }
+        public InformationBox Information { get; private set; } = new InformationBox();
 
-        
-        public Plane plane { get; private set; }
-        public CurFlightData flight {  get; set; }
+        //============================================
+
+        //События
+        public event EventHandler NeedToShowInformation;
+        public event EventHandler 
 
         //============================================
 
@@ -88,7 +84,7 @@ namespace PlaneTrainer.ViewModels
         //============================================
 
         //Методы
-        public FlightGameViewModel(INavigationService nav, Diffs _dif, IGameTimerService timer, IServiceProvider ser, IUserDataService us)
+        public FlightGameViewModel(INavigationService nav, Diffs _dif, IGameTimerService timer, IServiceProvider ser, IUserDataService us, DimensionsServise dims)
         {
             Title = "Текущий полет";
 
@@ -97,24 +93,28 @@ namespace PlaneTrainer.ViewModels
             navigationService = nav;
             TimerService = timer;
             userDataService = us;
+            dimensionsServise = dims;
 
             //Установка знаечний
             _obstacles = new ObservableCollection<Obstacle>();
             SetFlightParams(_dif);
-            plane = new Plane()
+            Plane = new Plane()
             {
                 X = 10,
                 Y = 327,
                 H = GameWidth * 0.03,
                 W = GameWidth * 0.03
             };
-            dispatcher = new Dispatcher(plane, env);
-            flight.GameSpeed = 10;
+            dispatcher = new Dispatcher(Plane, env, dims);
+            Flight.GameSpeed = 10;
 
             //Привязка событий
-            dispatcher.RecomendationWasFollowed += PlusScore;
-            flight.FlightEnded += EndTheFlight;
-            flight.FlightEnded += env.EndTheFlight;
+            dispatcher.NeedToCheckRecommendation += CheckIfFollowed;
+
+
+            Flight.FlightEnded += env.EndTheFlight;
+            Flight.FlightEnded += EndTheFlight;
+            
 
             //Команды
             BreakTheFlightCommand = new RelayCommand(BreakTheFlight);
@@ -132,16 +132,16 @@ namespace PlaneTrainer.ViewModels
             try
             {
                 TimerService.Stop();
-                bool isLoose = flight.Footage >= flight.CurFootage;
+                bool isLoose = Flight.CurFootage >= Flight.Footage;
                 FlightData newRecord = new FlightData()
                 {
-                    FlightDistance = flight.Footage,
-                    CoveredDistance = flight.CurFootage,
+                    FlightDistance = Flight.Footage,
+                    CoveredDistance = Flight.CurFootage,
                     IsFinished = isLoose,
-                    ScoreObtained = flight.Score,
+                    ScoreObtained = Flight.Score,
                 };
                 userDataService.AddFlight(newRecord);
-                MessageBox.Show($"Полет завершен. Очки: {flight.Score}");
+                MessageBox.Show($"Полет завершен. Очки: {Flight.Score}");
             }
             catch (UserNotFoundException ex)
             {
@@ -150,9 +150,28 @@ namespace PlaneTrainer.ViewModels
             navigationService.NavigateTo<MainViewModel>();
         }
 
-        private void PlusScore(object sender, EventArgs e)
+        private void CheckIfFollowed(object sender, EventArgs e)
         {
-            flight.Score += 10;
+            if (e is MyEventArgs.DispatcherEventArgs args)
+            {
+                if (args.WasRecommendationFollowed)
+                {
+                    Flight.Score += 20;
+                }
+                else
+                {
+                    Flight.Score -= 10;
+                }
+
+                Information.SourceOfMessage = args.WhatIsMessageAbout;
+                Information.Message = args.Message;
+                NeedToShowInformation?.Invoke(this, args);
+            }
+            else
+            {
+                throw new Exception("Переданы не те параметры события в CheckIfFollowed");
+            }
+            
         }
 
         //Нужен только для конструтора в редакторе
@@ -167,7 +186,7 @@ namespace PlaneTrainer.ViewModels
         {
             UpdatePosition();
             CheckIfCrushed();
-            flight.CurFootage += flight.GameSpeed;
+            Flight.CurFootage += Flight.GameSpeed;
             TryToSpawnObstacles();
             UpdateObstacles();
         }
@@ -177,7 +196,7 @@ namespace PlaneTrainer.ViewModels
             //Обновить позиции препятсвий
             foreach (var obstacle in Obstacles)
             {
-                obstacle.OnTick(flight.GameSpeed);
+                obstacle.OnTick(Flight.GameSpeed, dimensionsServise);
             }
 
             //Удалить ушедшие
@@ -192,7 +211,7 @@ namespace PlaneTrainer.ViewModels
 
         private void TryToSpawnObstacles()
         {
-            if (!flight.CanObsBeSpawned) return;
+            if (!Flight.CanObsBeSpawned) return;
 
             double height = (rand.NextDouble() + 1) * GameHeight * 0.05;
             double width = (rand.NextDouble() + 1) * GameWidth * 0.05;
@@ -232,31 +251,31 @@ namespace PlaneTrainer.ViewModels
         {
             if (Keyboard.IsKeyDown(Key.Up))
             {
-                if (plane.Y > 0)
+                if (Plane.Y > 0)
                 {
-                    plane.Y -= 10;
+                    Plane.Y -= 10;
                 }
             }
             else if (Keyboard.IsKeyDown(Key.Down))
             {
-                if (plane.Y + plane.H < GameHeight - MenuBackgroundHeight)
+                if (Plane.Y + Plane.H < GameHeight - MenuBackgroundHeight)
                 {
-                    plane.Y += 10;
+                    Plane.Y += 10;
                 }
             }
 
             if (Keyboard.IsKeyDown(Key.Right))
             {
-                if (plane.X + plane.W < GameWidth)
+                if (Plane.X + Plane.W < GameWidth)
                 {
-                    plane.X += 10;
+                    Plane.X += 10;
                 }
             }
             else if (Keyboard.IsKeyDown(Key.Left))
             {
-                if (plane.X > 0)
+                if (Plane.X > 0)
                 {
-                    plane.X -= 10;
+                    Plane.X -= 10;
                 }
             }
         }
@@ -268,14 +287,14 @@ namespace PlaneTrainer.ViewModels
         {
             if (oldWidth != 0 && oldHeight != 0)
             {
-                double PrevRatioX = plane.X / oldHeight;
-                double PrevRatioY = plane.Y / oldWidth;
+                double PrevRatioX = Plane.X / oldHeight;
+                double PrevRatioY = Plane.Y / oldWidth;
 
-                plane.X = PrevRatioX * GameHeight;
-                plane.Y = PrevRatioY * GameWidth;
+                Plane.X = PrevRatioX * GameHeight;
+                Plane.Y = PrevRatioY * GameWidth;
 
-                plane.H = GameWidth * 0.03;
-                plane.W = GameWidth * 0.03;
+                Plane.H = GameWidth * 0.03;
+                Plane.W = GameWidth * 0.03;
             }
 
             foreach (var item in Obstacles)
@@ -294,7 +313,7 @@ namespace PlaneTrainer.ViewModels
         {
             foreach (var obstacle in Obstacles)
             {
-                if (plane.isTouched(obstacle))
+                if (Plane.isTouched(obstacle))
                 {
                     PlaneTouchedCommand.Execute(obstacle);
                 }
@@ -323,7 +342,7 @@ namespace PlaneTrainer.ViewModels
                     }
             }
 
-            flight = new CurFlightData()
+            Flight = new CurFlightData()
             {
                 Footage = _footage,
                 CurFootage = 0,

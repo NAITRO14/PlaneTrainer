@@ -101,9 +101,14 @@
     <Compile Include="Models\Dispatcher.cs" />
     <Compile Include="Models\Environment.cs" />
     <Compile Include="Models\FlightData.cs" />
+    <Compile Include="Models\InformationBox.cs" />
     <Compile Include="Models\ModelBase.cs" />
     <Compile Include="Models\Obstacle.cs" />
     <Compile Include="Models\Plane.cs" />
+    <Compile Include="MyEventArgs\DispatcherEventArgs.cs" />
+    <Compile Include="MyEventArgs\EnvironmentEventArgs.cs" />
+    <Compile Include="MyEventArgs\SizeEventArgs.cs" />
+    <Compile Include="Services\DimensionsServise.cs" />
     <Compile Include="Services\IGameTimerService.cs" />
     <Compile Include="Services\INavigationService.cs" />
     <Compile Include="Services\IUserDataService.cs" />
