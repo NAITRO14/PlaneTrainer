@@ -1,5 +1,7 @@
 ﻿using PlaneTrainer.Commands;
+using PlaneTrainer.Models;
 using PlaneTrainer.Services;
+using PlaneTrainer.View;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,20 +21,31 @@ namespace PlaneTrainer.ViewModels
         //==================================
         
         //сервисы
-        private INavigationService navigationService;
+        private readonly INavigationService navigationService;
+        private readonly IUserDataService userDataService;
 
         //==================================
         //==================================
         //==================================
+
+        //Значения
+
+        public CurUserProfile User { get; set; }
 
         //методы
-        public PreviousFlightsViewModel(INavigationService nav)
+        public PreviousFlightsViewModel(INavigationService nav, IUserDataService us)
         {
             Title = "Предыдущие полеты";
 
             ToMainPageCommand = new RelayCommand(ToMainPage);
+
             navigationService = nav;
+            userDataService = us;
+
+            User = userDataService.CurrentUser;
         }
+
+        public PreviousFlightsViewModel() { Title = "Предыдущие полеты"; }
 
         //==================================
         //==================================

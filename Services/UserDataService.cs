@@ -23,6 +23,7 @@ namespace PlaneTrainer.Services
             }
             
             CurrentUser.AddFlight(flight);
+            SaveUserData();
         }
 
         public void CreateEmptyUser(string _login, string _password, string _passAgain)

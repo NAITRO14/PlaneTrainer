@@ -114,6 +114,7 @@ namespace PlaneTrainer.ViewModels
             //Привязка событий
             dispatcher.RecomendationWasFollowed += PlusScore;
             flight.FlightEnded += EndTheFlight;
+            flight.FlightEnded += env.EndTheFlight;
 
             //Команды
             BreakTheFlightCommand = new RelayCommand(BreakTheFlight);

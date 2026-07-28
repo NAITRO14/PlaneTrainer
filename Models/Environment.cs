@@ -150,5 +150,9 @@ namespace PlaneTrainer.Models
             return corners.Any(c => sf.isInSafeZone(c));
         }
 
+        internal void EndTheFlight(object sender, EventArgs e)
+        {
+            timer.Stop();
+        }
     }
 }

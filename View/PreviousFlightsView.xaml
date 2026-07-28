@@ -8,7 +8,7 @@
              mc:Ignorable="d" 
              d:DataContext="{d:DesignInstance Type=ViewModels:PreviousFlightsViewModel, IsDesignTimeCreatable=True}"
              d:DesignHeight="450" d:DesignWidth="800">
-    
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="0.3*"/>
@@ -37,8 +37,92 @@
             </Button>
         </Viewbox>
 
-        
 
+        <ScrollViewer Grid.Row="1" Grid.ColumnSpan="5" Grid.RowSpan="2">
+            <ItemsControl ItemsSource="{Binding User.Flights}">
+
+                <!--Куда ложить-->
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Vertical" Margin="10"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <!--Что ложить-->
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Height="100">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+
+                            </Grid.ColumnDefinitions>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+
+                            <Rectangle Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="4" Fill="ForestGreen"/>
+
+                            <Grid Grid.Column="0">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+
+                                <Viewbox Grid.Row="0">
+                                    <TextBlock Text="Дистанция"/>
+                                </Viewbox>
+
+                                <Viewbox Grid.Row="1">
+                                    <TextBlock Text="{Binding FlightDistance}"/>
+                                </Viewbox>
+
+                            </Grid>
+
+                            <Grid Grid.Column="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+
+                                <Viewbox Grid.Row="0">
+                                    <TextBlock Text="Пройдено"/>
+                                </Viewbox>
+
+                                <Viewbox Grid.Row="1">
+                                    <TextBlock Text="{Binding CoveredDistance}"/>
+                                </Viewbox>
+
+                            </Grid>
+
+                            <Grid Grid.Column="2">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+
+                                <Viewbox Grid.Row="0">
+                                    <TextBlock Text="Очков набрано"/>
+                                </Viewbox>
+
+                                <Viewbox Grid.Row="1">
+                                    <TextBlock Text="{Binding ScoreObtained}"/>
+                                </Viewbox>
+
+                            </Grid>
+
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!--<StackPanel Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="5" Grid.RowSpan="2">
+            
+        </StackPanel>-->
 
 
     </Grid>

@@ -21,7 +21,13 @@ namespace PlaneTrainer.Models
             get => _password;
             set => SetProperty(ref _password, value);
         }
-        public List<FlightData> Flights { get; set; }
+
+        private List<FlightData> _flights;
+        public List<FlightData> Flights 
+        {
+            get => _flights; 
+            set => SetProperty(ref _flights, value); 
+        }
         public CurUserProfile() { }
         public void AddFlight(FlightData flight)
         {
