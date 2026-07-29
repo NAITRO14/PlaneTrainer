@@ -102,8 +102,8 @@ namespace PlaneTrainer.ViewModels
             {
                 X = 10,
                 Y = 327,
-                H = GameWidth * 0.03,
-                W = GameWidth * 0.03
+                H = dimensionsServise.ApplicationHeight * 0.03,
+                W = dimensionsServise.ApplicationWidth * 0.03
             };
             dispatcher = new Dispatcher(Plane, env, dims);
             Flight.GameSpeed = 10;

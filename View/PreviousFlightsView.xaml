@@ -73,11 +73,11 @@
                                 </Grid.RowDefinitions>
 
                                 <Viewbox Grid.Row="0">
-                                    <TextBlock Text="Дистанция"/>
+                                    <TextBlock Text="Сложность"/>
                                 </Viewbox>
 
                                 <Viewbox Grid.Row="1">
-                                    <TextBlock Text="{Binding FlightDistance}"/>
+                                    <TextBlock Text="{Binding Difficulty}"/>
                                 </Viewbox>
 
                             </Grid>
@@ -110,6 +110,22 @@
 
                                 <Viewbox Grid.Row="1">
                                     <TextBlock Text="{Binding ScoreObtained}"/>
+                                </Viewbox>
+
+                            </Grid>
+
+                            <Grid Grid.Column="3">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+
+                                <Viewbox Grid.Row="0">
+                                    <TextBlock Text="Полет завершен"/>
+                                </Viewbox>
+
+                                <Viewbox Grid.Row="1">
+                                    <TextBlock Text="{Binding IsFinished}"/>
                                 </Viewbox>
 
                             </Grid>

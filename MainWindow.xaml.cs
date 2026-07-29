@@ -34,6 +34,8 @@ namespace PlaneTrainer
         {
             dimensionsServise.ApplicationHeight = Height;
             dimensionsServise.ApplicationWidth = Width;
+
+            dimensionsServise.InvokeScreenSizeChangedEvent();
         }
 
         private void Window_SizeChanged(object sender, RoutedEventArgs e)

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PlaneTrainer.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,6 +9,13 @@ namespace PlaneTrainer.Models
 {
     internal class FlightData : ModelBase
     {
+        private Diffs _difficulty;
+        public Diffs Difficulty
+        {
+            get => _difficulty;
+            set => SetProperty(ref _difficulty, value);
+        }
+
         private bool _isFinished;
         public bool IsFinished
         {
