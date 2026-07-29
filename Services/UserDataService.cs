@@ -28,6 +28,7 @@ namespace PlaneTrainer.Services
 
         public void CreateEmptyUser(string _login, string _password, string _passAgain)
         {
+            if(_password.Length < 6) throw new PasswordIsIncorrectException("Длинна пароля должна быть как минимум 6 символов");
             if (_password != _passAgain) throw new PasswordIsIncorrectException("Введенные пароли не совпадают");
             CurrentUser = new CurUserProfile()
             {
@@ -88,7 +89,6 @@ namespace PlaneTrainer.Services
             
             return folder;
         }
-
         public void Login(string login, string Pass)
         {
             string profile = Path.Combine(GetUsersFolder(), $"{login}.json");
@@ -106,6 +106,14 @@ namespace PlaneTrainer.Services
                 throw new UserNotFoundException(login);
             }
             
+        }
+        public bool IsUserExists()
+        {
+            if (CurrentUser == null)
+            {
+                return false;
+            }
+            return true;
         }
     }
 }

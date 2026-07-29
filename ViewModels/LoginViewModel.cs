@@ -44,7 +44,12 @@ namespace PlaneTrainer.ViewModels
         {
             Title = "Вход в аккаунт";
 
-            tmpUser = new tmpUserData();
+            tmpUser = new tmpUserData()
+            {
+                Login = "Логин",
+                Password = "Пароль",
+                PasswordAgain = "Подтверждение пароля",
+            };
 
             ToMainPageCommand = new RelayCommand(ToMainViewPage);
             ToRegisterPageCommand = new RelayCommand(ToRegisterPage);

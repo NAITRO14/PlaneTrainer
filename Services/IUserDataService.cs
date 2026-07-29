@@ -18,5 +18,7 @@ namespace PlaneTrainer.Services
         void QuitAccount();
         void CreateEmptyUser(string _login, string _password, string _passAgain);
         void Login(string login, string password);
+
+        bool IsUserExists();
     }
 }

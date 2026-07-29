@@ -62,7 +62,12 @@ namespace PlaneTrainer.ViewModels
             ToLoginMenuCommand = new RelayCommand(ToLoginPage);
             RegisterUserCommand = new RelayCommand(RegisterUser);
 
-            tmpUser = new tmpUserData();
+            tmpUser = new tmpUserData()
+            {
+                Login = "Логин",
+                Password = "Пароль",
+                PasswordAgain = "Подтверждение пароля",
+            };
         }
 
         //==================================

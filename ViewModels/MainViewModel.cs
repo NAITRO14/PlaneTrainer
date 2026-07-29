@@ -1,4 +1,5 @@
 ﻿using PlaneTrainer.Commands;
+using PlaneTrainer.Exeptions;
 using PlaneTrainer.Services;
 using System;
 using System.Collections.Generic;
@@ -6,6 +7,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Input;
 
 namespace PlaneTrainer.ViewModels
@@ -22,8 +24,8 @@ namespace PlaneTrainer.ViewModels
         //==================================
 
         //сервисы
-        private INavigationService navigationService;
-        private IUserDataService userDataService;
+        private readonly INavigationService navigationService;
+        private readonly IUserDataService userDataService;
 
         //==================================
         //==================================
@@ -60,7 +62,15 @@ namespace PlaneTrainer.ViewModels
 
         private void ToPreviousFlightsPage(object parametr)
         {
-            navigationService.NavigateTo<PreviousFlightsViewModel>();
+            try
+            {
+                if (!userDataService.IsUserExists()) throw new UserNotFoundException("Вы не вошли в аккаунт. Чтобы просматривать свои предыдущие полеты, сначала нужно войти в свой аккаунт.");
+                navigationService.NavigateTo<PreviousFlightsViewModel>();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
     }
 }
