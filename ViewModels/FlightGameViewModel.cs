@@ -46,7 +46,7 @@ namespace PlaneTrainer.ViewModels
 
         //События
         public event EventHandler NeedToShowInformation;
-        public event EventHandler 
+        //public event EventHandler 
 
         //============================================
 
