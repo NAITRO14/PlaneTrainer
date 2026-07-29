@@ -31,9 +31,7 @@
         <!--Игровое поле-->
         <Canvas x:Name="GameCanvas" 
             Grid.RowSpan="2" Grid.ColumnSpan="5" 
-            Background="LightBlue" 
-            Width="{Binding GameWidth}" 
-            Height="{Binding GameHeight}">
+            Background="LightBlue">
 
 
 

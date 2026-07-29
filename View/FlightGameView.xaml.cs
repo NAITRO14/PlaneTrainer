@@ -24,6 +24,8 @@ namespace PlaneTrainer.View
             t.Interval = 3_000;
             t.Tick += HideInformation;
 
+            
+
             DataContextChanged += OnDataContextChanged;
         }
 
@@ -53,10 +55,7 @@ namespace PlaneTrainer.View
         {
             if (DataContext is FlightGameViewModel vm)
             {
-                vm.GameWidth = e.NewSize.Width;
-                vm.GameHeight = e.NewSize.Height;
-                vm.MenuBackgroundHeight = MenuBackground.ActualHeight;
-
+                vm.setMenuBarSizeFromView(MenuBackground.ActualHeight);
                 vm.UpdateObjectsSize(e.PreviousSize.Width, e.PreviousSize.Height);
             }
         }

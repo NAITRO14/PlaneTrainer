@@ -51,24 +51,7 @@ namespace PlaneTrainer.ViewModels
         //============================================
 
         //Размеры приложения
-        private double _menuBackgroundHeight;
-        public double MenuBackgroundHeight
-        {
-            get => _menuBackgroundHeight;
-            set => SetProperty(ref _menuBackgroundHeight, value);
-        }
-        private double _gameWidth = 800;
-        public double GameWidth
-        {
-            get => _gameWidth;
-            set => SetProperty(ref _gameWidth, value);
-        }
-        private double _gameHeight = 450;
-        public double GameHeight
-        {
-            get => _gameHeight;
-            set => SetProperty(ref _gameHeight, value);
-        }
+
 
         //============================================
         //============================================
@@ -213,8 +196,8 @@ namespace PlaneTrainer.ViewModels
         {
             if (!Flight.CanObsBeSpawned) return;
 
-            double height = (rand.NextDouble() + 1) * GameHeight * 0.05;
-            double width = (rand.NextDouble() + 1) * GameWidth * 0.05;
+            double height = (rand.NextDouble() + 1) * dimensionsServise.ApplicationHeight * 0.05;
+            double width = (rand.NextDouble() + 1) * dimensionsServise.ApplicationWidth * 0.05;
 
             //шанс 0.1, что препятствие появится
             int crt = rand.Next(0, 5);
@@ -258,7 +241,7 @@ namespace PlaneTrainer.ViewModels
             }
             else if (Keyboard.IsKeyDown(Key.Down))
             {
-                if (Plane.Y + Plane.H < GameHeight - MenuBackgroundHeight)
+                if (Plane.Y + Plane.H < dimensionsServise.ApplicationHeight - dimensionsServise.FlightInformationBorderHeight*1.2)
                 {
                     Plane.Y += 10;
                 }
@@ -266,7 +249,7 @@ namespace PlaneTrainer.ViewModels
 
             if (Keyboard.IsKeyDown(Key.Right))
             {
-                if (Plane.X + Plane.W < GameWidth)
+                if (Plane.X + Plane.W < dimensionsServise.ApplicationWidth)
                 {
                     Plane.X += 10;
                 }
@@ -290,24 +273,28 @@ namespace PlaneTrainer.ViewModels
                 double PrevRatioX = Plane.X / oldHeight;
                 double PrevRatioY = Plane.Y / oldWidth;
 
-                Plane.X = PrevRatioX * GameHeight;
-                Plane.Y = PrevRatioY * GameWidth;
+                Plane.X = PrevRatioX * dimensionsServise.ApplicationHeight;
+                Plane.Y = PrevRatioY * dimensionsServise.ApplicationHeight;
 
-                Plane.H = GameWidth * 0.03;
-                Plane.W = GameWidth * 0.03;
+                Plane.H = dimensionsServise.ApplicationHeight * 0.03;
+                Plane.W = dimensionsServise.ApplicationHeight * 0.03;
             }
 
             foreach (var item in Obstacles)
             {
-                item.Width = (rand.NextDouble() + 1) * GameWidth * 0.05;
-                item.Height = (rand.NextDouble() + 1) * GameHeight * 0.05;
+                item.Width = (rand.NextDouble() + 1) * dimensionsServise.ApplicationWidth * 0.05;
+                item.Height = (rand.NextDouble() + 1) * dimensionsServise.FlightInformationBorderHeight * 0.05;
 
                 double PrevRatioX = item.X / oldWidth;
                 double PrevRatioY = item.Y / oldHeight;
 
-                item.X = PrevRatioX * GameWidth;
-                item.Y = PrevRatioY * GameHeight;
+                item.X = PrevRatioX * dimensionsServise.ApplicationWidth;
+                item.Y = PrevRatioY * dimensionsServise.ApplicationHeight;
             }
+        }
+        public void setMenuBarSizeFromView(double Height)
+        {
+            dimensionsServise.FlightInformationBorderHeight = Height;
         }
         private void CheckIfCrushed()
         {

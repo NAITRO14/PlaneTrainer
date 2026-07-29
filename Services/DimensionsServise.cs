@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace PlaneTrainer.Services
 {
-    internal class DimensionsServise
+    public class DimensionsServise
     {
         public event EventHandler ScreenSizeChanged;
         public double ApplicationWidth { get; set; }
