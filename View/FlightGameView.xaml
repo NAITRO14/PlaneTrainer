@@ -83,8 +83,6 @@
                 <Button Content="Стоп" Command="{Binding BreakTheFlightCommand}" />
             </Viewbox>
 
-
-
             <Viewbox Stretch="Uniform" Grid.Column="2">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -166,8 +164,15 @@
 
                 <Rectangle Fill="#FFAAC730" Grid.RowSpan="2"/>
 
-                <TextBlock Grid.Row="0" Text="{Binding Information.SourceOfMessage}"/>
-                <TextBlock Grid.Row="1" Text="{Binding Information.Message}" TextAlignment="Center"/>
+                <Viewbox  Grid.Row="0">
+                    <TextBlock Text="{Binding Information.SourceOfMessage}"/>
+                </Viewbox>
+
+                <Viewbox  Grid.Row="1">
+                    <TextBlock Text="{Binding Information.Message}" TextAlignment="Center"/>
+                </Viewbox>
+
+                
                 
             </Grid>
             

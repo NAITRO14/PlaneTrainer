@@ -20,6 +20,7 @@ namespace PlaneTrainer.ViewModels
         private readonly INavigationService navigationService;
         private readonly IUserDataService userDataService;
         private readonly DimensionsServise dimensionsServise;
+        private readonly GameVariablesProviderService gameVariablesProviderService;
 
         //============================================
         //============================================
@@ -67,16 +68,16 @@ namespace PlaneTrainer.ViewModels
         //============================================
 
         //Методы
-        public FlightGameViewModel(INavigationService nav, Diffs _dif, IGameTimerService timer, IServiceProvider ser, IUserDataService us, DimensionsServise dims)
+        public FlightGameViewModel(INavigationService nav, Diffs _dif, IGameTimerService timer, IServiceProvider ser, IUserDataService us, DimensionsServise dims, GameVariablesProviderService vars)
         {
             Title = "Текущий полет";
 
             //Назначение сервисов
-            env = ser.GetRequiredService<Models.Environment>();
             navigationService = nav;
-            TimerService = timer;
+            TimerService = new WPFTimer();
             userDataService = us;
             dimensionsServise = dims;
+            gameVariablesProviderService = vars;
 
             dimensionsServise.DisableResizeWindow();
 
@@ -90,7 +91,8 @@ namespace PlaneTrainer.ViewModels
                 H = dimensionsServise.ApplicationHeight * 0.03,
                 W = dimensionsServise.ApplicationWidth * 0.03
             };
-            dispatcher = new Dispatcher(Plane, env, dims);
+            env = new Models.Environment(timer, dims, vars, Flight.Dif);
+            dispatcher = new Dispatcher(Plane, env, dims, Flight.Dif, vars);
             Flight.GameSpeed = 10;
 
             //Привязка событий
@@ -143,11 +145,11 @@ namespace PlaneTrainer.ViewModels
             {
                 if (args.WasRecommendationFollowed)
                 {
-                    Flight.Score += 20;
+                    Flight.Score += gameVariablesProviderService.GetScore(Flight.Dif, args.WasRecommendationFollowed);
                 }
                 else
                 {
-                    Flight.Score -= 10;
+                    Flight.Score -= gameVariablesProviderService.GetScore(Flight.Dif, args.WasRecommendationFollowed);
                 }
 
                 Information.SourceOfMessage = args.WhatIsMessageAbout;
@@ -245,7 +247,7 @@ namespace PlaneTrainer.ViewModels
             }
             else if (Keyboard.IsKeyDown(Key.Down))
             {
-                if (Plane.Y + Plane.H < dimensionsServise.ApplicationHeight - dimensionsServise.FlightInformationBorderHeight*1.2)
+                if (Plane.Y + Plane.H < dimensionsServise.ApplicationHeight - dimensionsServise.FlightInformationBorderHeight*1.55)
                 {
                     Plane.Y += 10;
                 }

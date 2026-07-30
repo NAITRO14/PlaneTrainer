@@ -1,5 +1,6 @@
 ﻿using PlaneTrainer.MyEventArgs;
 using PlaneTrainer.Services;
+using PlaneTrainer.ViewModels;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -52,21 +53,23 @@ namespace PlaneTrainer.Models
         //Значения
         private readonly Random rand = new Random();
         private bool IsProgramJustStarted = true;
+        private Diffs difficulty;
         public SafeZone sf {  get; private set; }
-
 
         //Сервисы
         private readonly IGameTimerService timer;
         private readonly DimensionsServise dimensionsServise;
+        private readonly GameVariablesProviderService gameVariablesProviderService;
 
-
-        public Environment(IGameTimerService t, DimensionsServise dims)
+        public Environment(IGameTimerService t, DimensionsServise dims, GameVariablesProviderService vars, Diffs dif)
         {
             dimensionsServise = dims;
+            gameVariablesProviderService = vars;
             timer = t;
 
+            difficulty = dif;
 
-            timer.Interval = 20_000;
+            timer.Interval = gameVariablesProviderService.GetUpdateEnvTime(dif);
             timer.Tick += UpdateZones;
             timer.Start();
 

@@ -44,6 +44,7 @@ namespace PlaneTrainer
             services.AddSingleton<INavigationService,  NavigationService>();
             services.AddSingleton<IUserDataService, UserDataService>();
             services.AddSingleton<DimensionsServise>();
+            services.AddSingleton<GameVariablesProviderService>();
             services.AddTransient<IGameTimerService, WPFTimer>();
             services.AddTransient<Models.Environment>();
 

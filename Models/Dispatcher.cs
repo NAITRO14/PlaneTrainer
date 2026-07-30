@@ -1,8 +1,10 @@
 ﻿using PlaneTrainer.MyEventArgs;
 using PlaneTrainer.Services;
+using PlaneTrainer.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -12,11 +14,13 @@ namespace PlaneTrainer.Models
     internal class Dispatcher : ModelBase
     {
         private readonly DimensionsServise dimensionsServise;
+        private readonly GameVariablesProviderService variablesProviderService;
 
         //Значения
         public event EventHandler NeedToCheckRecommendation;
 
         private Environment env;
+        private Diffs difficulty;
         public Plane plane;
 
         private double _recSpeed;
@@ -34,9 +38,12 @@ namespace PlaneTrainer.Models
         }
 
 
-        public Dispatcher(Plane p, Environment e, DimensionsServise dims) 
+        public Dispatcher(Plane p, Environment e, DimensionsServise dims, Diffs dif, GameVariablesProviderService vars) 
         {
             dimensionsServise = dims;
+            variablesProviderService = vars;
+
+            difficulty = dif;
 
             plane = p;
             env = e;
@@ -53,7 +60,7 @@ namespace PlaneTrainer.Models
                     NeedToCheckRecommendation?.Invoke(this, new DispatcherEventArgs() 
                     { 
                         WhatIsMessageAbout = "Рекомендация выполнена",
-                        Message = "+10 очков",
+                        Message = $"+{variablesProviderService.GetScore(difficulty, true)} очков",
                         Color = "Green",
                         WasRecommendationFollowed = true,
                     });
@@ -63,7 +70,7 @@ namespace PlaneTrainer.Models
                     NeedToCheckRecommendation?.Invoke(this, new DispatcherEventArgs()
                     {
                         WhatIsMessageAbout = "Рекомендация не выполнена",
-                        Message = "-10 очков",
+                        Message = $"-{variablesProviderService.GetScore(difficulty, false)} очков",
                         Color = "Red",
                         WasRecommendationFollowed = false,
                     });
