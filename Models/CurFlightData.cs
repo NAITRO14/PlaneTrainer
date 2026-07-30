@@ -65,5 +65,11 @@ namespace PlaneTrainer.Models
             get => _leftFootage;
             set => SetProperty(ref _leftFootage, value);
         }
+
+
+        public void StopThisFlight()
+        {
+            FlightEnded?.Invoke(null, null);
+        }
     }
 }

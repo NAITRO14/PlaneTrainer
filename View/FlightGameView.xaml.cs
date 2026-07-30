@@ -56,7 +56,6 @@ namespace PlaneTrainer.View
             if (DataContext is FlightGameViewModel vm)
             {
                 vm.setMenuBarSizeFromView(MenuBackground.ActualHeight);
-                vm.UpdateObjectsSize(e.PreviousSize.Width, e.PreviousSize.Height);
             }
         }
     }

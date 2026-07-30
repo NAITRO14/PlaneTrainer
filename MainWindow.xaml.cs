@@ -3,6 +3,7 @@ using PlaneTrainer.Services;
 using PlaneTrainer.ViewModels;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -36,7 +37,7 @@ namespace PlaneTrainer
             dimensionsServise.ApplicationHeight = Height;
             dimensionsServise.ApplicationWidth = Width;
 
-            dimensionsServise.InvokeScreenSizeChangedEvent();
+            Debug.WriteLine($"X : {Height} | Y : {Width}");
         }
 
         private void Window_SizeChanged(object sender, RoutedEventArgs e)

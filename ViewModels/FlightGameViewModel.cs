@@ -4,6 +4,7 @@ using PlaneTrainer.Exeptions;
 using PlaneTrainer.Models;
 using PlaneTrainer.Services;
 using System;
+using System.CodeDom;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Windows;
@@ -60,7 +61,6 @@ namespace PlaneTrainer.ViewModels
         //Комманды
         public ICommand BreakTheFlightCommand { get; set; }
         private ICommand PlaneTouchedCommand { get; set; }
-        private ICommand GameIsOverCommand { get; set; }
 
         //============================================
         //============================================
@@ -104,7 +104,6 @@ namespace PlaneTrainer.ViewModels
             //Команды
             BreakTheFlightCommand = new RelayCommand(BreakTheFlight);
             PlaneTouchedCommand = new RelayCommand(PlaneTouchedHandler);
-            GameIsOverCommand = new RelayCommand(StopTheFlight);
 
             //Таймер
             TimerService.Interval = 100;
@@ -124,6 +123,7 @@ namespace PlaneTrainer.ViewModels
                     CoveredDistance = Flight.CurFootage,
                     IsFinished = isLoose,
                     ScoreObtained = Flight.Score,
+                    Difficulty = Flight.Dif,
                 };
                 userDataService.AddFlight(newRecord);
                 MessageBox.Show($"Полет завершен. Очки: {Flight.Score}");
@@ -270,32 +270,6 @@ namespace PlaneTrainer.ViewModels
         //============================================
 
         //Вспомогательные методы(просто делегирующие)
-        public void UpdateObjectsSize(double oldWidth, double oldHeight)
-        {
-            if (oldWidth != 0 && oldHeight != 0)
-            {
-                double PrevRatioX = Plane.X / oldHeight;
-                double PrevRatioY = Plane.Y / oldWidth;
-
-                Plane.X = PrevRatioX * dimensionsServise.ApplicationHeight;
-                Plane.Y = PrevRatioY * dimensionsServise.ApplicationHeight;
-
-                Plane.H = dimensionsServise.ApplicationHeight * 0.03;
-                Plane.W = dimensionsServise.ApplicationHeight * 0.03;
-            }
-
-            foreach (var item in Obstacles)
-            {
-                item.Width = (rand.NextDouble() + 1) * dimensionsServise.ApplicationWidth * 0.05;
-                item.Height = (rand.NextDouble() + 1) * dimensionsServise.FlightInformationBorderHeight * 0.05;
-
-                double PrevRatioX = item.X / oldWidth;
-                double PrevRatioY = item.Y / oldHeight;
-
-                item.X = PrevRatioX * dimensionsServise.ApplicationWidth;
-                item.Y = PrevRatioY * dimensionsServise.ApplicationHeight;
-            }
-        }
         public void setMenuBarSizeFromView(double Height)
         {
             dimensionsServise.FlightInformationBorderHeight = Height;
@@ -346,18 +320,40 @@ namespace PlaneTrainer.ViewModels
         //Обработчики комманд
         private void BreakTheFlight(object p)
         {
-            navigationService.NavigateTo<MainViewModel>();
             TimerService.Stop();
-        }
-        private void StopTheFlight(object p)
-        {
-            MessageBox.Show("Touched!");
+
+
+            MessageBoxResult res;
+            if (userDataService.IsUserExists())
+            {
+                res = MessageBox.Show("Если вы прервете полет, он все равно отобразится в таблице как незавершенный, прервать?", "Вы уверены?", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            }
+            else
+            {
+                res = MessageBox.Show("Вы уверены, что хотите прервать полет?", "Вы уверены?", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            }
+
+            switch (res)
+            {
+                case MessageBoxResult.Yes:
+                    {
+                        navigationService.NavigateTo<MainViewModel>();
+                        Flight.StopThisFlight();
+                        break;
+                    }
+                case MessageBoxResult.No:
+                    {
+                        TimerService.Start();
+                        break;
+                    }
+            }
         }
         private void PlaneTouchedHandler(object p)
         {
             if (p is Obstacle)
             {
-                GameIsOverCommand.Execute(true);
+                MessageBox.Show("Вы коснулись препятсвия. Проигрыш!");
+                Flight.StopThisFlight();
             }
         }
     }

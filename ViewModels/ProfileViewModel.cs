@@ -44,6 +44,8 @@ namespace PlaneTrainer.ViewModels
             LogoutCommand = new RelayCommand(Logout);
         }
 
+        public ProfileViewModel() { }
+
         //==================================
         //==================================
         //==================================

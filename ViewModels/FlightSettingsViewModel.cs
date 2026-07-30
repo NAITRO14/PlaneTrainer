@@ -84,19 +84,33 @@ namespace PlaneTrainer.ViewModels
         }
         private void StartTheFlight(object p)
         {
-            if (!userDataService.IsUserExists())
-            {
-                //var res = MessageBox.Show("Вход в аккаунт", "Вы не вошли в аккаунт. Если вы не войдете, то ваш прогресс не сохранится, желаете войти?", MessageBoxButton.YesNo, MessageBoxImage.Question);
-
-                //switch (res)
-                //{
-                //    case 
-                //}
-            }
             var timer = new WPFTimer();
             var parameters = new object[] { dif, timer };
+            if (!userDataService.IsUserExists())
+            {
+                var res = MessageBox.Show("Вы не вошли в аккаунт. Если вы не войдете, то ваш прогресс не сохранится, желаете войти?", "Вход в аккаунт", MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
 
-            navigationService.NavigateTo<FlightGameViewModel>(parameters);
+                switch (res)
+                {
+                    case MessageBoxResult.Yes:
+                        {
+                            navigationService.NavigateTo<LoginViewModel>();
+                            break;
+                        }
+                    case MessageBoxResult.No:
+                        {
+                            navigationService.NavigateTo<FlightGameViewModel>(parameters);
+                            break;
+                        }
+                }
+            }
+            else
+            {
+                navigationService.NavigateTo<FlightGameViewModel>(parameters);
+            }
+            
+
+            
         }
         private void ToMainPage(object p)
         {
