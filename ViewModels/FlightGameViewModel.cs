@@ -78,6 +78,8 @@ namespace PlaneTrainer.ViewModels
             userDataService = us;
             dimensionsServise = dims;
 
+            dimensionsServise.DisableResizeWindow();
+
             //Установка знаечний
             _obstacles = new ObservableCollection<Obstacle>();
             SetFlightParams(_dif);
@@ -131,6 +133,8 @@ namespace PlaneTrainer.ViewModels
                 MessageBox.Show(ex.Message);
             }
             navigationService.NavigateTo<MainViewModel>();
+
+            dimensionsServise.EnableResizeWindow();
         }
 
         private void CheckIfFollowed(object sender, EventArgs e)
