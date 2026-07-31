@@ -11,7 +11,7 @@ namespace PlaneTrainer.Services
     internal interface IUserDataService
     {
         CurUserProfile CurrentUser { get; }
-        void LoadUserData(string Login);
+
         void AddFlight(FlightData record);
         void SaveUserData();
         void ShowNeededMenu(INavigationService nav);

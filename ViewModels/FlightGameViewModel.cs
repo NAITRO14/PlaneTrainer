@@ -22,6 +22,8 @@ namespace PlaneTrainer.ViewModels
         private readonly DimensionsServise dimensionsServise;
         private readonly GameVariablesProviderService gameVariablesProviderService;
 
+        public HeightAdapter HeightAdapter { get; private set; }
+
         //============================================
         //============================================
         //============================================
@@ -95,6 +97,8 @@ namespace PlaneTrainer.ViewModels
             dispatcher = new Dispatcher(Plane, env, dims, Flight.Dif, vars);
             Flight.GameSpeed = 10;
 
+            HeightAdapter = new HeightAdapter(Plane, dispatcher, dims);
+
             //Привязка событий
             dispatcher.NeedToCheckRecommendation += CheckIfFollowed;
 
@@ -126,6 +130,7 @@ namespace PlaneTrainer.ViewModels
                     IsFinished = isLoose,
                     ScoreObtained = Flight.Score,
                     Difficulty = Flight.Dif,
+                    Time = DateTime.Now,
                 };
                 userDataService.AddFlight(newRecord);
                 MessageBox.Show($"Полет завершен. Очки: {Flight.Score}");
@@ -178,6 +183,8 @@ namespace PlaneTrainer.ViewModels
             Flight.CurFootage += Flight.GameSpeed;
             TryToSpawnObstacles();
             UpdateObstacles();
+
+            HeightAdapter.UpdateHeights();
         }
 
         private void UpdateObstacles()
@@ -323,7 +330,7 @@ namespace PlaneTrainer.ViewModels
         private void BreakTheFlight(object p)
         {
             TimerService.Stop();
-
+            env.StopTimer();
 
             MessageBoxResult res;
             if (userDataService.IsUserExists())
@@ -346,6 +353,7 @@ namespace PlaneTrainer.ViewModels
                 case MessageBoxResult.No:
                     {
                         TimerService.Start();
+                        env.StartTimer();
                         break;
                     }
             }

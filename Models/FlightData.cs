@@ -43,5 +43,7 @@ namespace PlaneTrainer.Models
             get => _scoreObtained;
             set => SetProperty(ref _scoreObtained, value);
         }
+
+        public DateTime Time { get; set; }
     }
 }

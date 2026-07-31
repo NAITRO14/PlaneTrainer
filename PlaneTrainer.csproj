@@ -110,6 +110,7 @@
     <Compile Include="MyEventArgs\SizeEventArgs.cs" />
     <Compile Include="Services\DimensionsServise.cs" />
     <Compile Include="Services\GameVariablesProviderService.cs" />
+    <Compile Include="Services\HeightAdapter.cs" />
     <Compile Include="Services\IGameTimerService.cs" />
     <Compile Include="Services\INavigationService.cs" />
     <Compile Include="Services\IUserDataService.cs" />

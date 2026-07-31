@@ -14,8 +14,6 @@ namespace PlaneTrainer.View
     /// </summary>
     public partial class FlightGameView : UserControl
     {
-        private readonly DimensionsServise dimensionsServise;
-
         private readonly WPFTimer t = new WPFTimer();
         public FlightGameView()
         {

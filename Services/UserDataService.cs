@@ -23,6 +23,8 @@ namespace PlaneTrainer.Services
             }
             
             CurrentUser.AddFlight(flight);
+
+            CurrentUser.Flights.Sort((a, b) => b.Time.CompareTo(a.Time));
             SaveUserData();
         }
 
@@ -44,11 +46,6 @@ namespace PlaneTrainer.Services
         {
             SaveUserData();
             CurrentUser = null;
-        }
-
-        public void LoadUserData(string Login)
-        {
-            CurrentUser = JsonSerializer.Deserialize<CurUserProfile>(File.ReadAllText($"{Login}.json"));
         }
 
         public void SaveUserData()
