@@ -39,7 +39,7 @@
 
 
         <ScrollViewer Grid.Row="1" Grid.ColumnSpan="5" Grid.RowSpan="2">
-            <ItemsControl ItemsSource="{Binding User.Flights}">
+            <ItemsControl ItemsSource="{Binding Flights}">
 
                 <!--Куда ложить-->
                 <ItemsControl.ItemsPanel>

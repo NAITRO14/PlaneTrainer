@@ -1,11 +1,12 @@
 ﻿using PlaneTrainer.Models;
+using PlaneTrainer.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PlaneTrainer.Services
+namespace PlaneTrainer.VisualAdapters
 {
     internal class HeightAdapter : ModelBase
     {
@@ -45,6 +46,12 @@ namespace PlaneTrainer.Services
 
             plane = p;
             dispatcher = d;
+        }
+
+        public HeightAdapter()
+        {
+            PlaneY = 0;
+            RecY = 0;
         }
     }
 }

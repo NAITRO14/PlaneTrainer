@@ -1,12 +1,10 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-using PlaneTrainer.Commands;
+﻿using PlaneTrainer.Commands;
 using PlaneTrainer.Exeptions;
 using PlaneTrainer.Models;
 using PlaneTrainer.Services;
 using System;
-using System.CodeDom;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
+using PlaneTrainer.VisualAdapters;
 using System.Windows;
 using System.Windows.Input;
 
@@ -117,6 +115,28 @@ namespace PlaneTrainer.ViewModels
             TimerService.Start();
         }
 
+        public FlightGameViewModel()
+        {
+            Title = "Текущий полет";
+            BreakTheFlightCommand = new RelayCommand(BreakTheFlight);
+
+            dispatcher = new Dispatcher();
+
+            Plane = new Plane()
+            {
+                X = 0,
+                Y = 0,
+                H = 0,
+                W = 0,
+            };
+
+            HeightAdapter = new HeightAdapter();
+            Flight = new CurFlightData()
+            {
+                LeftFootage = 0
+            };
+        }
+
         private void EndTheFlight(object sender, EventArgs e)
         {
             try
@@ -169,11 +189,7 @@ namespace PlaneTrainer.ViewModels
         }
 
         //Нужен только для конструтора в редакторе
-        public FlightGameViewModel()
-        {
-            Title = "Текущий полет";
-            BreakTheFlightCommand = new RelayCommand(BreakTheFlight);
-        }
+        
 
         //Основной игровой цикл
         private void Tick(object sender, EventArgs e)

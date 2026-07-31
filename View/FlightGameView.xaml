@@ -66,8 +66,8 @@
         <!--Нижняя полоса-->
         <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="5">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition/>
-                <ColumnDefinition />
+                <ColumnDefinition Width="0.5*"/>
+                <ColumnDefinition Width="0.5*" />
                 <ColumnDefinition />
                 <ColumnDefinition />
                 <ColumnDefinition />

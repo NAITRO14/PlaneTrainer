@@ -51,6 +51,12 @@ namespace PlaneTrainer.Models
             env.EnvironmentChanged += OnEnvironmentChanged;
             env.EnvironmentChanged.Invoke(null, null);
         }
+
+        public Dispatcher()
+        {
+            RecomendedSpeed = 0;
+            RecomendedHeight = 0;
+        }
         private void OnEnvironmentChanged(object sender, EventArgs e)
         {
             if (e is EnvironmentEventArgs && !(e as EnvironmentEventArgs).IsProgramJustStarted)

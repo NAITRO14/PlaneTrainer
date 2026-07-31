@@ -2,6 +2,7 @@
 using PlaneTrainer.Models;
 using PlaneTrainer.Services;
 using PlaneTrainer.View;
+using PlaneTrainer.VisualAdapters;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -31,6 +32,7 @@ namespace PlaneTrainer.ViewModels
         //Значения
 
         public CurUserProfile User { get; set; }
+        public List<FlightsVisualAdapter> Flights { get; set; }
 
         //методы
         public PreviousFlightsViewModel(INavigationService nav, IUserDataService us)
@@ -43,9 +45,19 @@ namespace PlaneTrainer.ViewModels
             userDataService = us;
 
             User = userDataService.CurrentUser;
+
+            Flights = new List<FlightsVisualAdapter>();
+            foreach (var item in User.Flights)
+            {
+                Flights.Add(new FlightsVisualAdapter(item));
+            }
         }
 
-        public PreviousFlightsViewModel() { Title = "Предыдущие полеты"; }
+        public PreviousFlightsViewModel() 
+        { 
+            Title = "Предыдущие полеты";
+
+        }
 
         //==================================
         //==================================
