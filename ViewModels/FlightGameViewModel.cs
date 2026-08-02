@@ -196,7 +196,6 @@ namespace PlaneTrainer.ViewModels
         {
             UpdatePosition();
             CheckIfCrushed();
-            Flight.CurFootage += Flight.GameSpeed;
             TryToSpawnObstacles();
             UpdateObstacles();
 
@@ -265,14 +264,14 @@ namespace PlaneTrainer.ViewModels
             {
                 if (Plane.Y > 0)
                 {
-                    Plane.Y -= 10;
+                    Plane.Y -= Flight.GameSpeed * 1.5;
                 }
             }
             else if (Keyboard.IsKeyDown(Key.Down))
             {
                 if (Plane.Y + Plane.H < dimensionsServise.ApplicationHeight - dimensionsServise.FlightInformationBorderHeight*1.55)
                 {
-                    Plane.Y += 10;
+                    Plane.Y += Flight.GameSpeed * 1.5;
                 }
             }
 
@@ -280,16 +279,39 @@ namespace PlaneTrainer.ViewModels
             {
                 if (Plane.X + Plane.W < dimensionsServise.ApplicationWidth)
                 {
-                    Plane.X += 10;
+                    Plane.X += Flight.GameSpeed * 1.5;
                 }
             }
             else if (Keyboard.IsKeyDown(Key.Left))
             {
                 if (Plane.X > 0)
                 {
-                    Plane.X -= 10;
+                    Plane.X -= Flight.GameSpeed * 1.5;
                 }
             }
+
+            if (Plane.X > dimensionsServise.ApplicationWidth * 0.2 && Plane.X <= dimensionsServise.ApplicationWidth * 0.4)
+            {
+                Flight.GameSpeed = 8;
+            }
+            else if (Plane.X > dimensionsServise.ApplicationWidth * 0.4 && Plane.X <= dimensionsServise.ApplicationWidth * 0.6)
+            {
+                Flight.GameSpeed = 9;
+            }
+            else if (Plane.X > dimensionsServise.ApplicationWidth * 0.6 && Plane.X <= dimensionsServise.ApplicationWidth * 0.8)
+            {
+                Flight.GameSpeed = 13;
+            }
+            else if (Plane.X > dimensionsServise.ApplicationWidth * 0.8)
+            {
+                Flight.GameSpeed = 14;
+            }
+            else
+            {
+                Flight.GameSpeed = 5;
+            }
+
+            Flight.CurFootage += Flight.GameSpeed;
         }
 
         //============================================

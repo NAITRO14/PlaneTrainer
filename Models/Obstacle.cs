@@ -72,7 +72,7 @@ namespace PlaneTrainer.Models
             {
                 case 'V':
                     {
-                        if (Y + 10 < dims.ApplicationHeight)
+                        if (Y + speed < dims.ApplicationHeight)
                         {
                             Y += speed; //идет вниз
                         }
@@ -84,7 +84,7 @@ namespace PlaneTrainer.Models
                     }
                 case 'H':
                     {
-                        if (X + Width - 10 > 0)
+                        if (X + Width - speed > 0)
                         {
                             X -= speed; //идет влево
                         }
