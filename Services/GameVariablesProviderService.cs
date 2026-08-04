@@ -55,5 +55,25 @@ namespace PlaneTrainer.Services
 
             throw new Exception("Указана неверная сложность");
         }
+
+        public string GetDifficultyText(Diffs dif)
+        {
+            switch (dif)
+            {
+                case Diffs.Easy:
+                    {
+                        return "Новичок";
+                    }
+                case Diffs.Normal:
+                    {
+                        return "Любитель";
+                    }
+                case Diffs.Hard:
+                    {
+                        return "Опытный";
+                    }
+            }
+            throw new Exception("Указана неверная сложность");
+        }
     }
 }

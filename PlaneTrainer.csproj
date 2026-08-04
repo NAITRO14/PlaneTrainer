@@ -98,6 +98,7 @@
     <Compile Include="Exeptions\UserNotFoundException.cs" />
     <Compile Include="Models\CurFlightData.cs" />
     <Compile Include="Models\CurUserProfile.cs" />
+    <Compile Include="Models\DifficultyTipMpdel.cs" />
     <Compile Include="Models\Dispatcher.cs" />
     <Compile Include="Models\Environment.cs" />
     <Compile Include="Models\FlightData.cs" />
@@ -207,6 +208,7 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <None Include="ClassDiagram1.cd" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

@@ -1,0 +1,366 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="PlaneTrainer.App" Collapsed="true">
+    <Position X="18.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IAAAAAAQAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>App.xaml.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.MainWindow" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="27.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>MainWindow.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="PlaneTrainer.Commands.RelayCommand" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="18.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAQEACAAQAAECAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Commands\RelayCommand.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="PlaneTrainer.Exeptions.IncorrectDataException" Collapsed="true">
+    <Position X="22.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Exeptions\IncorrectDataException.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.Exeptions.PasswordIsIncorrectException" Collapsed="true">
+    <Position X="20.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Exeptions\PasswordIsIncorrectException.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.Exeptions.UserNotFoundException" Collapsed="true">
+    <Position X="18.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Exeptions\UserNotFoundException.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.Models.CurFlightData" Collapsed="true">
+    <Position X="11.75" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAQABAAAEEAAogiAAAACAAAAAAACAAAAAAAACABAAA=</HashCode>
+      <FileName>Models\CurFlightData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.Models.CurUserProfile" Collapsed="true">
+    <Position X="14" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAQAAAAAAAAAAAAAAAAAAACBAAQIAAAAAQ=</HashCode>
+      <FileName>Models\CurUserProfile.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.Models.Dispatcher" Collapsed="true">
+    <Position X="0.5" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AwAAAAADBAAAAAAAAAAAAAIAiABAAgIAAAAAAAAIABA=</HashCode>
+      <FileName>Models\Dispatcher.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.Models.Point" Collapsed="true">
+    <Position X="22.25" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAYAA=</HashCode>
+      <FileName>Models\Environment.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.Models.SafeZone" Collapsed="true">
+    <Position X="22.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAACAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Environment.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.Models.Environment" Collapsed="true">
+    <Position X="24" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQQAIIABAAgAAAABAAAAAgIIAAAAAAAAACAAAkAgAEA=</HashCode>
+      <FileName>Models\Environment.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.Models.FlightData" Collapsed="true">
+    <Position X="7.25" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAgEAAQAAAAQAAAAAAAAAKAgEBAAAAAQAAQA=</HashCode>
+      <FileName>Models\FlightData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.Models.InformationBox" Collapsed="true">
+    <Position X="9.5" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAEAAAMAAAAAA=</HashCode>
+      <FileName>Models\InformationBox.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.Models.ModelBase" Collapsed="true">
+    <Position X="8.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAIAAAAAAAgAEAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\ModelBase.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="PlaneTrainer.Models.Obstacle" Collapsed="true">
+    <Position X="16.25" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAIBQSAAAAAAIAAAFAAABAACAAAAAAAgAAAYAA=</HashCode>
+      <FileName>Models\Obstacle.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.Models.Plane" Collapsed="true">
+    <Position X="2.75" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACAAAAIAAQAAAAAAAAAAAAAAAAAAAAAAAAQCEAIYAA=</HashCode>
+      <FileName>Models\Plane.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.MyEventArgs.DispatcherEventArgs" Collapsed="true">
+    <Position X="22.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAgAAAAAAAAAAAQAAAAAAAAAAAoAAAAAA=</HashCode>
+      <FileName>MyEventArgs\DispatcherEventArgs.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.MyEventArgs.EnvironmentEventArgs" Collapsed="true">
+    <Position X="25.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEA=</HashCode>
+      <FileName>MyEventArgs\EnvironmentEventArgs.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.MyEventArgs.SizeEventArgs" Collapsed="true">
+    <Position X="25.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAABAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAYAA=</HashCode>
+      <FileName>MyEventArgs\SizeEventArgs.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.Properties.Resources" Collapsed="true">
+    <Position X="20.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAABEAAAAQAAAAAAAAAAAAAAAIA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.Properties.Settings" Collapsed="true">
+    <Position X="24" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAIAAAAAABAAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.Services.DimensionsServise" Collapsed="true">
+    <Position X="20.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IQAAAABAAAAAAAgAAAAAAAABAAAAAAAAAIACAAAAAAA=</HashCode>
+      <FileName>Services\DimensionsServise.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.Services.GameVariablesProviderService" Collapsed="true">
+    <Position X="20.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAgAAAAAA=</HashCode>
+      <FileName>Services\GameVariablesProviderService.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.Services.NavigationService" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="18.75" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Services\NavigationService.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="PlaneTrainer.Services.UserDataService" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="27.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AgAAgBAAAIgAAAAAAAAAAAAAgAAAAEAABAAQAAAAAAA=</HashCode>
+      <FileName>Services\UserDataService.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="PlaneTrainer.Services.WPFTimer" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="20.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAAAAAAIAAAAAAAAAAAAAAIAAAAAAEQAA=</HashCode>
+      <FileName>Services\WPFTimer.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="PlaneTrainer.View.FlightGameView" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="27.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAABAAAAAAAAAAAAAEAAAAEEAAAAAAAQAAAAAAAA=</HashCode>
+      <FileName>View\FlightGameView.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="PlaneTrainer.View.FlightSettingsView" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="18.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>View\FlightSettingsView.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="PlaneTrainer.View.LoginView" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="24" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>View\LoginView.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="PlaneTrainer.View.MainView" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="25.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>View\MainView.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="PlaneTrainer.View.PreviousFlightsView" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="24" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>View\PreviousFlightsView.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="PlaneTrainer.View.ProfileView" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="25.75" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>View\ProfileView.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="PlaneTrainer.View.RegisterView" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="27.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>View\RegisterView.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="PlaneTrainer.ViewModels.FlightGameViewModel" Collapsed="true">
+    <Position X="9.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AwAIEIACAAAAAShhIAAAgoABCAAAAAAAAAIFCAAAwEI=</HashCode>
+      <FileName>ViewModels\FlightGameViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.ViewModels.FlightSettingsViewModel" Collapsed="true">
+    <Position X="16.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAEAAAACCCQAAAMAAAAAAAAAAQAAAAAAACAAAAAAA=</HashCode>
+      <FileName>ViewModels\FlightSettingsViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.ViewModels.LoginViewModel" Collapsed="true">
+    <Position X="0.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAEAAAAAIAQAAAIIAAAAAAAAAAAAAAAAAQAAiABAA=</HashCode>
+      <FileName>ViewModels\LoginViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.ViewModels.MainViewModel" Collapsed="true">
+    <Position X="2.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACAEAAAUCAAAAAAIAAAAAAAAAAAAAAAAAAEEAAAAAA=</HashCode>
+      <FileName>ViewModels\MainViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.ViewModels.PreviousFlightsViewModel" Collapsed="true">
+    <Position X="5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAABEAAAAAAQQAAAIAAAAAAAAAAAAAAAAAACAAAAAAA=</HashCode>
+      <FileName>ViewModels\PreviousFlightsViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.ViewModels.ProfileViewModel" Collapsed="true">
+    <Position X="7.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAEAAAAAAAQAAAIAAAAAIAAAAAAAAAABACAAAAAIA=</HashCode>
+      <FileName>ViewModels\ProfileViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.ViewModels.tmpUserData" Collapsed="true">
+    <Position X="14" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ViewModels\RegisterViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.ViewModels.RegisterViewModel" Collapsed="true">
+    <Position X="11.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAEACAAEAAQAAAIAAAAAAAAAAAAAAAAAASAAgAAAA=</HashCode>
+      <FileName>ViewModels\RegisterViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.ViewModels.ShellViewModel" Collapsed="true">
+    <Position X="14" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAI=</HashCode>
+      <FileName>ViewModels\ShellViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.ViewModels.ViewModelBase" Collapsed="true">
+    <Position X="8.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAIAAAEAAIAAAAAAAgAEAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ViewModels\ViewModelBase.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="PlaneTrainer.VisualAdapters.FlightsVisualAdapter" Collapsed="true">
+    <Position X="7.25" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAQAAAAAAAAAAABAAAAAABAAAAAAAAAA=</HashCode>
+      <FileName>VisualAdapters\FlightsVisualAdapter.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlaneTrainer.VisualAdapters.HeightAdapter" Collapsed="true">
+    <Position X="5" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAAAAAAAAAAAAAAAAIACAAAAAgQAAgKAAAAAAAA=</HashCode>
+      <FileName>VisualAdapters\HeightAdapter.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Interface Name="PlaneTrainer.Services.IGameTimerService" Collapsed="true">
+    <Position X="18.75" Y="5.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAAAAAAIAAAAAAAAAAAAAAIAAAAAAAQAA=</HashCode>
+      <FileName>Services\IGameTimerService.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="PlaneTrainer.Services.INavigationService" Collapsed="true">
+    <Position X="20.5" Y="5.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Services\INavigationService.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="PlaneTrainer.Services.IUserDataService" Collapsed="true">
+    <Position X="22.25" Y="5.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AgAAgBAAAIAAAAAAAAAAAAAAgAAAAEAABAAQAAAAAAA=</HashCode>
+      <FileName>Services\IUserDataService.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Enum Name="PlaneTrainer.ViewModels.Diffs" Collapsed="true">
+    <Position X="18.75" Y="6.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAIAAAAAAAAAAAgAAA=</HashCode>
+      <FileName>ViewModels\FlightSettingsViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

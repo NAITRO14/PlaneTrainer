@@ -8,6 +8,31 @@
              mc:Ignorable="d" 
              d:DataContext="{d:DesignInstance Type=ViewModels:FlightSettingsViewModel, IsDesignTimeCreatable=True}"
              d:DesignHeight="450" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <Style TargetType="Button" x:Key="DifficultyButtonStyle">
+            <Setter Property="Background" Value="#4A4A6A"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#6A6A8A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="15,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="14"/>
+            
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    
+                    <Setter Property="Background" Value="Green"></Setter>
+                    <Setter Property="Foreground" Value="Green"></Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+    </UserControl.Resources>
+    
+    
+    
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="0.3*"/>
@@ -27,9 +52,37 @@
         <!--====================================-->
 
 
-    
+
+
+        <Rectangle Grid.Column="0" Grid.ColumnSpan="5" Fill="#FF2CFF9A"></Rectangle>
+
+        <Grid Grid.Column="3" Grid.Row="2" Grid.ColumnSpan="2">
+            <Border x:Name="LevelTip" Background="#FF2CFF9A">
+                
+                <Border.RenderTransform>
+                    <TranslateTransform x:Name="TipTransform" Y="{Binding dimensionsServise.ApplicationWidth}" />
+                </Border.RenderTransform>
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    
+                    <TextBlock Grid.Row="0" Text="{Binding Tip.DifText, StringFormat='Сложность {0}'}"></TextBlock>
+
+                    <TextBlock Grid.Row="1" Text="{Binding Tip.ScorePerFollow, StringFormat='Очков за выполнение условия: {0}'}"></TextBlock>
+
+                    <TextBlock Grid.Row="2" Text="{Binding Tip.TimeToReachPoint, StringFormat='Время на выполнение условия: {0}'}"></TextBlock>
+                </Grid>
+                
+                
+            </Border>
+            
+            
+        </Grid>
         
-        <Rectangle Grid.Column="0" Grid.ColumnSpan="5" Fill="#FF2CFF9A"/>
 
         <Viewbox Stretch="Uniform" Grid.Column="0" Grid.ColumnSpan="5"  >
             <TextBox Margin="40,0,40,0" Background="Transparent" BorderThickness="0"  Text="Настройки полета" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" FontWeight="Bold" FontSize="20"/>
@@ -41,16 +94,83 @@
         </Viewbox>
 
         <Viewbox Grid.Column="1" Grid.Row="1" Margin="20,50,20,50">
-            <Button Content=" Новичок " Command="{Binding ChangeDifficultyCommand}" CommandParameter="1"/>
+            <Button Content=" Новичок " Command="{Binding ChangeDifficultyCommand}" CommandParameter="1" Tag="1" MouseEnter="Button_MouseEnter">
+                <Button.Triggers>
+                    <EventTrigger RoutedEvent="MouseEnter">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="LevelTip" Storyboard.TargetProperty="RenderTransform.Y" To="0" Duration="0:0:0.2">
+
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+
+                    <EventTrigger RoutedEvent="MouseLeave">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="LevelTip" Storyboard.TargetProperty="RenderTransform.Y" To="{Binding dimensionsServise.ApplicationWidth}" Duration="0:0:0.2">
+
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Button.Triggers>
+                
+            </Button>
         </Viewbox>
 
         <Viewbox  Grid.Column="2" Grid.Row="1" Margin="20,50,20,50">
-            <Button Content="Любитель" Command="{Binding ChangeDifficultyCommand}" CommandParameter="2"/>
+            <Button Content="Любитель" Command="{Binding ChangeDifficultyCommand}" Tag="2" CommandParameter="2" MouseEnter="Button_MouseEnter">
+                <Button.Triggers>
+                    <EventTrigger RoutedEvent="MouseEnter">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="LevelTip" Storyboard.TargetProperty="RenderTransform.Y" To="0" Duration="0:0:0.2">
+
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+
+                    <EventTrigger RoutedEvent="MouseLeave">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="LevelTip" Storyboard.TargetProperty="RenderTransform.Y" To="{Binding dimensionsServise.ApplicationWidth}" Duration="0:0:0.2">
+
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Button.Triggers>
+            </Button>
         </Viewbox>
 
 
         <Viewbox Grid.Column="3" Grid.Row="1" Margin="20,50,20,50">
-            <Button Content=" Опытный " Command="{Binding ChangeDifficultyCommand}" CommandParameter="3"/>
+            <Button Content=" Опытный " Command="{Binding ChangeDifficultyCommand}" Tag="3" CommandParameter="3" MouseEnter="Button_MouseEnter">
+                <Button.Triggers>
+                    <EventTrigger RoutedEvent="MouseEnter">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="LevelTip" Storyboard.TargetProperty="RenderTransform.Y" To="0" Duration="0:0:0.2">
+
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+
+                    <EventTrigger RoutedEvent="MouseLeave">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="LevelTip" Storyboard.TargetProperty="RenderTransform.Y" To="{Binding dimensionsServise.ApplicationWidth}" Duration="0:0:0.2">
+
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Button.Triggers>
+            </Button>
         </Viewbox>
 
         <Viewbox Grid.Column="2" Grid.Row="2" Margin="20,50,20,50">

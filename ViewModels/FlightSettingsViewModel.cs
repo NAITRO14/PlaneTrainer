@@ -1,4 +1,5 @@
 ﻿using PlaneTrainer.Commands;
+using PlaneTrainer.Models;
 using PlaneTrainer.Services;
 using System;
 using System.Collections.Generic;
@@ -31,6 +32,8 @@ namespace PlaneTrainer.ViewModels
         //сервисы
         private readonly INavigationService navigationService;
         private readonly IUserDataService userDataService;
+        private readonly GameVariablesProviderService gameVariablesProviderService;
+        public DimensionsServise dimensionsServise { get; private set; }
 
         //==================================
         //==================================
@@ -39,12 +42,16 @@ namespace PlaneTrainer.ViewModels
         //значения
         private Diffs dif { get; set; }
 
+        private string _TMPTEXT;
+        public DifficultyTipMpdel Tip { get; set; }
+
         //==================================
         //==================================
         //==================================
 
         //методы
-        public FlightSettingsViewModel(INavigationService nav, IUserDataService us) 
+        public FlightSettingsViewModel() { }
+        public FlightSettingsViewModel(INavigationService nav, IUserDataService us, DimensionsServise dims, GameVariablesProviderService vars) 
         { 
             Title = "Настройка полета"; 
             ToMainPageCommand = new RelayCommand(ToMainPage);
@@ -53,6 +60,19 @@ namespace PlaneTrainer.ViewModels
 
             navigationService = nav;
             userDataService = us;
+            dimensionsServise = dims;
+            gameVariablesProviderService = vars;
+
+            Tip = new DifficultyTipMpdel();
+        }
+
+        public void ChangeTipText(Diffs dif)
+        {
+            Tip.DifText = gameVariablesProviderService.GetDifficultyText(dif);
+
+            Tip.TimeToReachPoint = Convert.ToString(gameVariablesProviderService.GetUpdateEnvTime(dif) / 1000);
+
+            Tip.ScorePerFollow = Convert.ToString(gameVariablesProviderService.GetScore(dif, true));
         }
 
         //==================================
