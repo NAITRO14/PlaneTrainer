@@ -28,5 +28,12 @@ namespace PlaneTrainer.Models
             get => _TimeToReachPoint;
             set => SetProperty(ref _TimeToReachPoint, value);
         }
+
+        private string _distance;
+        public string Distance
+        {
+            get => _distance;
+            set => SetProperty(ref _distance, value);
+        }
     }
 }

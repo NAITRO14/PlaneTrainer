@@ -89,7 +89,7 @@
                 </Grid.RowDefinitions>
 
                 <Viewbox Grid.Row="0">
-                    <TextBlock Text="{Binding dispatcher.RecomendedSpeed, StringFormat='Рек. скорость: {0} км/ч'}" TextAlignment="Center"/>
+                    <TextBlock Text="{Binding HeightAdapter.RecX, StringFormat='Рек. скорость: {0} км/ч'}" TextAlignment="Center"/>
 
                 </Viewbox>
 
@@ -105,7 +105,7 @@
                 </Grid.RowDefinitions>
 
                 <Viewbox Grid.Row="0">
-                    <TextBlock Text="{Binding Plane.X, StringFormat='Моя скорость: {0} км/ч'}" TextAlignment="Center"/>
+                    <TextBlock Text="{Binding HeightAdapter.PlaneX, StringFormat='Моя скорость: {0} км/ч'}" TextAlignment="Center"/>
 
                 </Viewbox>
 

@@ -8,6 +8,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
 
 namespace PlaneTrainer.ViewModels
 {
@@ -68,11 +70,16 @@ namespace PlaneTrainer.ViewModels
 
         public void ChangeTipText(Diffs dif)
         {
+
+            
+
             Tip.DifText = gameVariablesProviderService.GetDifficultyText(dif);
 
             Tip.TimeToReachPoint = Convert.ToString(gameVariablesProviderService.GetUpdateEnvTime(dif) / 1000);
 
             Tip.ScorePerFollow = Convert.ToString(gameVariablesProviderService.GetScore(dif, true));
+
+            Tip.Distance = Convert.ToString(gameVariablesProviderService.GetDistance(dif));
         }
 
         //==================================
@@ -100,7 +107,6 @@ namespace PlaneTrainer.ViewModels
                         break;
                     }
             }
-            MessageBox.Show($"Difficulty is {dif}");
         }
         private void StartTheFlight(object p)
         {

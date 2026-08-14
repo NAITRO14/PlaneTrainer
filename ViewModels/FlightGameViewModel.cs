@@ -95,7 +95,7 @@ namespace PlaneTrainer.ViewModels
             dispatcher = new Dispatcher(Plane, env, dims, Flight.Dif, vars);
             Flight.GameSpeed = 10;
 
-            HeightAdapter = new HeightAdapter(Plane, dispatcher, dims);
+            HeightAdapter = new HeightAdapter(Plane, dispatcher, dims, vars);
 
             //Привязка событий
             dispatcher.NeedToCheckRecommendation += CheckIfFollowed;
@@ -335,24 +335,7 @@ namespace PlaneTrainer.ViewModels
         {
             int _footage = 0;
 
-            switch (_dif)
-            {
-                case Diffs.Easy:
-                    {
-                        _footage = 2000;
-                        break;
-                    }
-                case Diffs.Normal:
-                    {
-                        _footage = 3500;
-                        break;
-                    }
-                case Diffs.Hard:
-                    {
-                        _footage = 5000;
-                        break;
-                    }
-            }
+            _footage = gameVariablesProviderService.GetDistance(_dif);
 
             Flight = new CurFlightData()
             {

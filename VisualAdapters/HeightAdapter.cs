@@ -1,16 +1,12 @@
 ﻿using PlaneTrainer.Models;
 using PlaneTrainer.Services;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace PlaneTrainer.VisualAdapters
 {
     internal class HeightAdapter : ModelBase
     {
         private readonly DimensionsServise dimensionsServise;
+        private readonly GameVariablesProviderService gameVariablesProviderService;
 
         private Plane plane;
         private Dispatcher dispatcher;
@@ -21,7 +17,7 @@ namespace PlaneTrainer.VisualAdapters
             set => SetProperty(ref _planeY, value);
             get
             {
-                return _planeY;
+                return (int)_planeY;
             }
         }
 
@@ -31,18 +27,45 @@ namespace PlaneTrainer.VisualAdapters
             set => SetProperty(ref _recY, value);
             get
             {
-                return _recY;
+                return (int)_recY;
             }
         }
+
+
+
+        private double _recX;
+        public double RecX
+        {
+            set => SetProperty(ref _recX, value);
+            get
+            {
+                return (int)(_recX + gameVariablesProviderService.minSpeed);
+            }
+        }
+
+        private double _planeX;
+        public double PlaneX
+        {
+            set => SetProperty(ref _planeX, value);
+            get
+            {
+                return (int)(_planeX + gameVariablesProviderService.minSpeed);
+            }
+        }
+
         public void UpdateHeights()
         {
             PlaneY = dimensionsServise.ApplicationHeight - dimensionsServise.FlightInformationBorderHeight - plane.Y;
             RecY = dimensionsServise.ApplicationHeight - dimensionsServise.FlightInformationBorderHeight - dispatcher.RecomendedHeight;
+
+            RecX = dispatcher.RecomendedSpeed;
+            PlaneX = plane.X;
         }
 
-        public HeightAdapter(Plane p, Dispatcher d, DimensionsServise dims)
+        public HeightAdapter(Plane p, Dispatcher d, DimensionsServise dims, GameVariablesProviderService pr)
         {
             dimensionsServise = dims;
+            gameVariablesProviderService = pr;
 
             plane = p;
             dispatcher = d;
@@ -50,8 +73,13 @@ namespace PlaneTrainer.VisualAdapters
 
         public HeightAdapter()
         {
+            gameVariablesProviderService = new GameVariablesProviderService();
+
             PlaneY = 0;
             RecY = 0;
+
+            PlaneX = 0;
+            RecX = 0;
         }
     }
 }

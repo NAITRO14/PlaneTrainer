@@ -4,12 +4,21 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Navigation;
 
 namespace PlaneTrainer.Services
 {
     internal class GameVariablesProviderService
     {
         public GameVariablesProviderService() { }
+
+        public int minSpeed
+        {
+            get
+            {
+                return 150;
+            }
+        }
 
         public int GetScore(Diffs dif, bool WasFollowed)
         {
@@ -50,6 +59,27 @@ namespace PlaneTrainer.Services
                 case Diffs.Hard:
                     {
                         return 10_000;
+                    }
+            }
+
+            throw new Exception("Указана неверная сложность");
+        }
+
+        public int GetDistance(Diffs dif)
+        {
+            switch (dif)
+            {
+                case Diffs.Easy:
+                    {
+                        return 2500;
+                    }
+                case Diffs.Normal:
+                    {
+                        return 4000;
+                    }
+                case Diffs.Hard:
+                    {
+                        return 5500;
                     }
             }
 
