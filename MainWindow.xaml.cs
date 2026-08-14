@@ -42,7 +42,18 @@ namespace PlaneTrainer
 
         private void Window_SizeChanged(object sender, RoutedEventArgs e)
         {
+            dimensionsServise.ApplicationHeight = Height;
+            dimensionsServise.ApplicationWidth = Width;
 
+            Debug.WriteLine($"X : {Height} | Y : {Width}");
+        }
+
+        private void Window_SizeChanged(object sender, EventArgs e)
+        {
+            dimensionsServise.ApplicationHeight = Height;
+            dimensionsServise.ApplicationWidth = Width;
+
+            Debug.WriteLine($"X : {Height} | Y : {Width}");
         }
     }
 }

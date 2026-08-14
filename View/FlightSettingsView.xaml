@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:PlaneTrainer.View"
-             xmlns:ViewModels="clr-namespace:PlaneTrainer.ViewModels" x:Class="PlaneTrainer.View.FlightSettingsView"
+             xmlns:ViewModels="clr-namespace:PlaneTrainer.ViewModels" x:Name="Main" x:Class="PlaneTrainer.View.FlightSettingsView"
              mc:Ignorable="d" 
              d:DataContext="{d:DesignInstance Type=ViewModels:FlightSettingsViewModel, IsDesignTimeCreatable=True}"
              d:DesignHeight="450" d:DesignWidth="800">
@@ -91,14 +91,14 @@
         </Grid>
 
         <Grid Grid.Row="2" Grid.ColumnSpan="2" Margin="0,5,0,5">
-            <Viewbox>
-                <Border Background="#FF006F6F">
-                    <TextBlock x:Name="Notif" Text="Сложность изменена"></TextBlock>
-
-                    <Border.RenderTransform>
-                        <TranslateTransform x:Name="Notification" X="{Binding dimensionsServise.ApplicationWidth}"/>
-                    </Border.RenderTransform>
+            <Viewbox x:Name="Notif">
+                <Border x:Name="Border" Background="#FF00FFA7">
+                    <TextBlock Text="Сложность изменена"></TextBlock>
                 </Border>
+                
+                <Viewbox.RenderTransform>
+                    <TranslateTransform x:Name="Notification" X="{Binding dimensionsServise.ApplicationWidth}"/>
+                </Viewbox.RenderTransform>
             </Viewbox>
             
         </Grid>
@@ -114,7 +114,7 @@
         </Viewbox>
 
         <Viewbox Grid.Column="1" Grid.Row="1" Margin="20,50,20,50">
-            <Button Content="Новичок" Command="{Binding ChangeDifficultyCommand}" CommandParameter="1" Tag="1" MouseEnter="Button_MouseEnter">
+            <Button Content="Новичок" Command="{Binding ChangeDifficultyCommand}" CommandParameter="1" Tag="1" MouseEnter="Button_MouseEnter" Click="Button_Click">
                 <Button.Triggers>
                     <EventTrigger RoutedEvent="MouseEnter">
                         <BeginStoryboard Storyboard="{StaticResource ShowTipStoryboard}"/>
@@ -124,16 +124,16 @@
                         <BeginStoryboard Storyboard="{StaticResource HideTipStoryboard}"/>
                     </EventTrigger>
 
-                    <EventTrigger RoutedEvent="Button.Click">
+                    <!--<EventTrigger RoutedEvent="Button.Click">
                         <BeginStoryboard Storyboard="{StaticResource ShowNotification}"/>
-                    </EventTrigger>
+                    </EventTrigger>-->
                     
                 </Button.Triggers>
             </Button>
         </Viewbox>
 
         <Viewbox Grid.Column="2" Grid.Row="1" Margin="20,50,20,50">
-            <Button Content="Любитель" Command="{Binding ChangeDifficultyCommand}" CommandParameter="2" Tag="2" MouseEnter="Button_MouseEnter">
+            <Button Content="Любитель" Command="{Binding ChangeDifficultyCommand}" CommandParameter="2" Tag="2" MouseEnter="Button_MouseEnter" Click="Button_Click">
                 <Button.Triggers>
                     <EventTrigger RoutedEvent="MouseEnter">
                         <BeginStoryboard Storyboard="{StaticResource ShowTipStoryboard}"/>
@@ -141,15 +141,15 @@
                     <EventTrigger RoutedEvent="MouseLeave">
                         <BeginStoryboard Storyboard="{StaticResource HideTipStoryboard}"/>
                     </EventTrigger>
-                    <EventTrigger RoutedEvent="Button.Click">
+                    <!--<EventTrigger RoutedEvent="Button.Click">
                         <BeginStoryboard Storyboard="{StaticResource ShowNotification}"/>
-                    </EventTrigger>
+                    </EventTrigger>-->
                 </Button.Triggers>
             </Button>
         </Viewbox>
 
         <Viewbox Grid.Column="3" Grid.Row="1" Margin="20,50,20,50">
-            <Button Content="Опытный" Command="{Binding ChangeDifficultyCommand}" CommandParameter="3" Tag="3" MouseEnter="Button_MouseEnter">
+            <Button Content="Опытный" Command="{Binding ChangeDifficultyCommand}" CommandParameter="3" Tag="3" MouseEnter="Button_MouseEnter" Click="Button_Click">
                 <Button.Triggers>
                     <EventTrigger RoutedEvent="MouseEnter">
                         <BeginStoryboard Storyboard="{StaticResource ShowTipStoryboard}"/>
@@ -157,9 +157,9 @@
                     <EventTrigger RoutedEvent="MouseLeave">
                         <BeginStoryboard Storyboard="{StaticResource HideTipStoryboard}"/>
                     </EventTrigger>
-                    <EventTrigger RoutedEvent="Button.Click">
+                    <!--<EventTrigger RoutedEvent="Button.Click">
                         <BeginStoryboard Storyboard="{StaticResource ShowNotification}"/>
-                    </EventTrigger>
+                    </EventTrigger>-->
                 </Button.Triggers>
             </Button>
         </Viewbox>
