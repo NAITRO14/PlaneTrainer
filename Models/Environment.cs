@@ -155,7 +155,6 @@ namespace PlaneTrainer.Models
 
         private bool ObstacleOverlapsSafeZone(Obstacle obs, double x, double y)
         {
-            // Проверяем все углы объекта
             Point[] corners = new Point[]
             {
                 new Point() { X = x, Y = y },

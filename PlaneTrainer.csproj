@@ -95,6 +95,7 @@
     <Compile Include="Commands\RelayCommand.cs" />
     <Compile Include="Exeptions\IncorrectDataException.cs" />
     <Compile Include="Exeptions\PasswordIsIncorrectException.cs" />
+    <Compile Include="Exeptions\UserIsAlreadyExistsExeption.cs" />
     <Compile Include="Exeptions\UserNotFoundException.cs" />
     <Compile Include="Models\CurFlightData.cs" />
     <Compile Include="Models\CurUserProfile.cs" />

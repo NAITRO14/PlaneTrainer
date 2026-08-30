@@ -126,6 +126,10 @@ namespace PlaneTrainer.ViewModels
                         }
                 }
             }
+            catch (UserIsAlreadyExistsExeption e)
+            {
+                MessageBox.Show(e.Message);
+            }
         }
         private void ToLoginPage(object obj)
         {

@@ -30,7 +30,7 @@ namespace PlaneTrainer.Services
 
         public void CreateEmptyUser(string _login, string _password, string _passAgain)
         {
-            if(_password.Length < 6) throw new PasswordIsIncorrectException("Длинна пароля должна быть как минимум 6 символов");
+            if (_password.Length < 6) throw new PasswordIsIncorrectException("Длинна пароля должна быть как минимум 6 символов");
             if (_password != _passAgain) throw new PasswordIsIncorrectException("Введенные пароли не совпадают");
             CurrentUser = new CurUserProfile()
             {
@@ -38,6 +38,15 @@ namespace PlaneTrainer.Services
                 Password = _password,
                 Flights = new List<FlightData>(),
             };
+
+            string profilePath = GetUsersFolder();
+            profilePath = Path.Combine(profilePath, $"{CurrentUser.Login}.json");
+
+            if (File.Exists(profilePath)) 
+            {
+                CurrentUser = null;
+                throw new UserIsAlreadyExistsExeption("Пользователь с таким именем уже существует.");
+            }
 
             SaveUserData();
         }
@@ -56,6 +65,9 @@ namespace PlaneTrainer.Services
                 profilePath = Path.Combine(profilePath, $"{CurrentUser.Login}.json");
 
                 var json = JsonSerializer.Serialize(CurrentUser);
+
+                
+
                 File.WriteAllText(profilePath, json);
             }
             
