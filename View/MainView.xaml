@@ -7,8 +7,21 @@
              xmlns:ViewModels="clr-namespace:PlaneTrainer.ViewModels"
              mc:Ignorable="d" 
              d:DataContext="{d:DesignInstance Type=ViewModels:MainViewModel, IsDesignTimeCreatable=True}"
+             
+             Style="{StaticResource FormSt}"
              d:DesignHeight="450" d:DesignWidth="800">
+    
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Dictionaries/BaseStyleDictionary.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
 
+    
+    
+    
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition/>

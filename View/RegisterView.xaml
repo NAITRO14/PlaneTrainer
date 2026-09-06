@@ -6,9 +6,21 @@
              xmlns:local="clr-namespace:PlaneTrainer.View"
              xmlns:ViewModels="clr-namespace:PlaneTrainer.ViewModels"
              mc:Ignorable="d" 
+             
+             Style="{StaticResource FormSt}"
+             
              d:DataContext="{d:DesignInstance Type=ViewModels:RegisterViewModel, IsDesignTimeCreatable=True}"
              d:DesignHeight="450" d:DesignWidth="800" Loaded="UserControl_Loaded">
 
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Dictionaries/BaseStyleDictionary.xaml"/>
+                <ResourceDictionary Source="/Dictionaries/PervFlightStylesDictionary.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="0.3*"/>
@@ -25,11 +37,12 @@
         </Grid.RowDefinitions>
         <!--====================================-->
 
-        <Rectangle Grid.Column="0" Grid.ColumnSpan="5" Fill="#FF2CFF9A"/>
-
+        <!--Верхняя полоса-->
+        <Rectangle Grid.Column="0" Grid.ColumnSpan="5"/>
         <Viewbox Stretch="Uniform" Grid.Column="0" Grid.ColumnSpan="5"  >
-            <TextBox Margin="40,0,40,0" Background="Transparent" BorderThickness="0"  Text="Регистрация" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" FontWeight="Bold" FontSize="20"/>
+            <TextBlock Margin="40,0,40,0" Background="Transparent" Text="Регистрация" FontWeight="Bold" FontSize="20"/>
         </Viewbox>
+        <!--Верхняя полоса-->
 
         <Viewbox Stretch="Uniform" Grid.Row="0" Margin="5,10,5,10">
             <Button Content="Назад" Command="{Binding ToMainPageCommand}" >
@@ -37,8 +50,10 @@
         </Viewbox>
         <!--=======================-->
 
-        <Rectangle Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Grid.RowSpan="2" Fill="#FF2CFF9A" Margin="20,30,20,30"/>
-
+        <!--Центр-->
+        <Rectangle Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Grid.RowSpan="2" Margin="20,30,20,30"/>
+        <!--Центр-->
+        
         <Grid Grid.Column="2" Grid.Row="1" Grid.RowSpan="2">
             <Grid.RowDefinitions>
                 <RowDefinition Height="2*"/>

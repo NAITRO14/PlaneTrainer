@@ -8,6 +8,15 @@
              xmlns:ViewModels="clr-namespace:PlaneTrainer.ViewModels"
              d:DataContext="{d:DesignInstance Type=ViewModels:LoginViewModel, IsDesignTimeCreatable=True}"
              d:DesignHeight="450" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Dictionaries/BaseStyleDictionary.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="0.3*"/>
@@ -26,10 +35,10 @@
 
 
 
-        <Rectangle Grid.Column="0" Grid.ColumnSpan="5" Fill="#FF2CFF9A"/>
+        <Rectangle Grid.Column="0" Grid.ColumnSpan="5" Fill="#0D9488"/>
 
         <Viewbox Stretch="Uniform" Grid.Column="0" Grid.ColumnSpan="5"  >
-            <TextBox Margin="40,0,40,0" Background="Transparent" BorderThickness="0"  Text="Вход" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" FontWeight="Bold" FontSize="20"/>
+            <TextBlock Margin="40,0,40,0" Background="Transparent" Text="Вход" FontWeight="Bold" FontSize="20"/>
         </Viewbox>
 
         <Viewbox Stretch="Uniform" Grid.Row="0" Margin="5,10,5,10">
@@ -37,7 +46,7 @@
             </Button>
         </Viewbox>
 
-        <Rectangle Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Grid.RowSpan="2" Fill="#FF2CFF9A" Margin="20,30,20,30"/>
+        <Rectangle Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Grid.RowSpan="2" Fill="#0D9488" Margin="20,30,20,30"/>
 
         <Grid Grid.Column="2" Grid.Row="1" Grid.RowSpan="2">
             <Grid.RowDefinitions>

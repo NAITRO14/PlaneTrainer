@@ -1,0 +1,22 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <Storyboard x:Key="ShowTipStoryboard">
+        <DoubleAnimation Storyboard.TargetName="LevelTip" 
+                 Storyboard.TargetProperty="RenderTransform.Y" 
+                 To="0" 
+                 Duration="0:0:0.4"/>
+    </Storyboard>
+
+    <Storyboard x:Key="HideTipStoryboard">
+        <DoubleAnimation Storyboard.TargetName="LevelTip" 
+                 Storyboard.TargetProperty="RenderTransform.Y" 
+                 To="{Binding dimensionsServise.ApplicationWidth}" 
+                 Duration="0:0:0.4"/>
+    </Storyboard>
+
+    <Storyboard x:Key="ShowNotification">
+        <DoubleAnimation Storyboard.TargetName="Notification" Storyboard.TargetProperty="X" To="-150" Duration="0:0:6" FillBehavior="Stop"/>
+    </Storyboard>
+    
+</ResourceDictionary>

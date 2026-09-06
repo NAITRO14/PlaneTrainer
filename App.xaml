@@ -36,5 +36,10 @@
             <View:ProfileView/>
         </DataTemplate>
 
+        <!--Стили-->
+        <Style x:Key="FormSt" TargetType="UserControl">
+            <Setter Property="Background" Value="#F0FDFA"/>
+        </Style>
+
     </Application.Resources>
 </Application>

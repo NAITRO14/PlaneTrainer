@@ -37,8 +37,6 @@ namespace PlaneTrainer.ViewModels
 
         //значения
         private Diffs dif { get; set; }
-
-        private string _TMPTEXT;
         public DifficultyTipMpdel Tip { get; set; }
 
         //==================================

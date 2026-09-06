@@ -6,28 +6,20 @@
              xmlns:local="clr-namespace:PlaneTrainer.View"
              xmlns:ViewModels="clr-namespace:PlaneTrainer.ViewModels" x:Name="Main" x:Class="PlaneTrainer.View.FlightSettingsView"
              mc:Ignorable="d" 
+    
+             Style="{StaticResource FormSt}"
              d:DataContext="{d:DesignInstance Type=ViewModels:FlightSettingsViewModel, IsDesignTimeCreatable=True}"
              d:DesignHeight="450" d:DesignWidth="800">
 
     <UserControl.Resources>
-        <Storyboard x:Key="ShowTipStoryboard">
-            <DoubleAnimation Storyboard.TargetName="LevelTip" 
-                         Storyboard.TargetProperty="RenderTransform.Y" 
-                         To="0" 
-                         Duration="0:0:0.4"/>
-        </Storyboard>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Dictionaries/BaseStyleDictionary.xaml"/>
+                <ResourceDictionary Source="/Dictionaries/AnimationDictionary.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
 
-        <Storyboard x:Key="HideTipStoryboard">
-            <DoubleAnimation Storyboard.TargetName="LevelTip" 
-                         Storyboard.TargetProperty="RenderTransform.Y" 
-                         To="{Binding dimensionsServise.ApplicationWidth}" 
-                         Duration="0:0:0.4"/>
-        </Storyboard>
 
-        <Storyboard x:Key="ShowNotification">
-            <DoubleAnimation Storyboard.TargetName="Notification" Storyboard.TargetProperty="X" To="-150" Duration="0:0:6" FillBehavior="Stop"/>
-        </Storyboard>
-        
     </UserControl.Resources>
 
     <Grid>
@@ -49,10 +41,10 @@
         </Grid.RowDefinitions>
         <!--====================================-->
 
-        <Rectangle Grid.Column="0" Grid.ColumnSpan="5" Fill="#FF2CFF9A"></Rectangle>
+        
 
         <Grid Grid.Column="3" Grid.Row="3" Grid.ColumnSpan="2">
-            <Border x:Name="LevelTip" Background="#FF2CFF9A" BorderThickness="3" BorderBrush="#FF006F6F">
+            <Border x:Name="LevelTip" Background="#0D9488" BorderThickness="3" BorderBrush="#FF006F6F">
                 
                 <Border.RenderTransform>
                     <TranslateTransform x:Name="TipTransform" Y="{Binding dimensionsServise.ApplicationWidth}" />
@@ -90,23 +82,30 @@
             
         </Grid>
 
+        <!--Подвижный текст-->
         <Grid Grid.Row="2" Grid.ColumnSpan="2" Margin="0,5,0,5">
             <Viewbox x:Name="Notif">
-                <Border x:Name="Border" Background="#FF00FFA7">
+
+                <Border Background="#0D9488" x:Name="Border">
                     <TextBlock Text="Сложность изменена"></TextBlock>
                 </Border>
-                
+
                 <Viewbox.RenderTransform>
                     <TranslateTransform x:Name="Notification" X="{Binding dimensionsServise.ApplicationWidth}"/>
                 </Viewbox.RenderTransform>
-            </Viewbox>
-            
-        </Grid>
-        
 
-        <Viewbox Stretch="Uniform" Grid.Column="0" Grid.ColumnSpan="5"  >
-            <TextBox Margin="40,0,40,0" Background="Transparent" BorderThickness="0"  Text="Настройки полета" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" FontWeight="Bold" FontSize="20"/>
+            </Viewbox>
+        </Grid>
+        <!--Подвижный текст-->
+        
+        
+        <!--Верхняя полоса-->
+        <Rectangle Grid.Column="0" Grid.ColumnSpan="5"></Rectangle>
+        
+        <Viewbox Stretch="Uniform" Grid.Column="0" Grid.ColumnSpan="5">
+            <TextBlock Margin="40,0,40,0" Background="Transparent" Text="Настройки полета" FontWeight="Bold" FontSize="20"/>
         </Viewbox>
+        <!--Верхняя полоса-->
 
         <Viewbox Stretch="Uniform" Grid.Row="0" Margin="5,10,5,10">
             <Button Content="Назад" Command="{Binding ToMainPageCommand}" >

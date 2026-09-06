@@ -10,6 +10,13 @@
              d:DesignHeight="450" d:DesignWidth="800" SizeChanged="UserControl_SizeChanged"
              Focusable="True">
 
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Dictionaries/BaseStyleDictionary.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
 
     <Grid>
         <!--Разметка-->
@@ -76,7 +83,7 @@
             </Grid.ColumnDefinitions>
 
             <!--====================================-->
-            <Rectangle x:Name="MenuBackground" Grid.ColumnSpan="6" Fill="#FF2CFF9A"/>
+            <Rectangle x:Name="MenuBackground" Grid.ColumnSpan="6"/>
 
             <Viewbox Stretch="Uniform" Margin="5,10,5,10">
                 <Button Content="Стоп" Command="{Binding BreakTheFlightCommand}" />

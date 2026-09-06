@@ -44,7 +44,13 @@ namespace PlaneTrainer.ViewModels
             LogoutCommand = new RelayCommand(Logout);
         }
 
-        public ProfileViewModel() { }
+        public ProfileViewModel()
+        {
+            Title = "Профиль текущего пользователя";
+            Profile = new CurUserProfile();
+            Profile.Login = "Имя пользователя";
+            Profile.Password = "Пароль";
+        }
 
         //==================================
         //==================================

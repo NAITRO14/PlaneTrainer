@@ -19,7 +19,7 @@ namespace PlaneTrainer.ViewModels
         private readonly IUserDataService userDataService;
         private readonly DimensionsServise dimensionsServise;
         private readonly GameVariablesProviderService gameVariablesProviderService;
-
+        
         public HeightAdapter HeightAdapter { get; private set; }
 
         //============================================

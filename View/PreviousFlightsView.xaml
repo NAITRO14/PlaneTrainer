@@ -9,6 +9,15 @@
              d:DataContext="{d:DesignInstance Type=ViewModels:PreviousFlightsViewModel, IsDesignTimeCreatable=True}"
              d:DesignHeight="450" d:DesignWidth="800">
 
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Dictionaries/BaseStyleDictionary.xaml"/>
+                <ResourceDictionary Source="/Dictionaries/PervFlightStylesDictionary.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="0.3*"/>
@@ -26,17 +35,16 @@
 
         </Grid.RowDefinitions>
         <!--====================================-->
-        <Rectangle Grid.Column="0" Grid.ColumnSpan="5" Fill="#FF2CFF9A"/>
+        <Rectangle Grid.Column="0" Grid.ColumnSpan="5"/>
 
         <Viewbox Stretch="Uniform" Grid.Column="0" Grid.ColumnSpan="5"  >
-            <TextBox Margin="40,0,40,0" Background="Transparent" BorderThickness="0"  Text="{Binding Title}" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" FontWeight="Bold" FontSize="20"/>
+            <TextBlock Margin="40,0,40,0" Background="Transparent" Text="{Binding Title}" FontWeight="Bold" FontSize="20"/>
         </Viewbox>
 
         <Viewbox Stretch="Uniform" Grid.Row="0" Margin="5,10,5,10">
             <Button Content="Назад" Command="{Binding ToMainPageCommand}">
             </Button>
         </Viewbox>
-
 
         <ScrollViewer Grid.Row="1" Grid.ColumnSpan="5" Grid.RowSpan="2">
             <ItemsControl ItemsSource="{Binding Flights}">
@@ -64,13 +72,13 @@
                                 <RowDefinition/>
                             </Grid.RowDefinitions>
 
-                            <Rectangle Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="4" Margin="5,5,5,5">
-                                <Rectangle.Fill>
+                            <Rectangle Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="4" Margin="5,5,5,5" Fill="{StaticResource Gradient}">
+                                <!--<Rectangle.Fill>
                                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                                         <GradientStop Color="#FF236500" Offset="0.987"/>
                                         <GradientStop Color="#FF67DC28" Offset="0.004"/>
                                     </LinearGradientBrush>
-                                </Rectangle.Fill>
+                                </Rectangle.Fill>-->
                             </Rectangle>
 
                             <Grid Grid.Column="0" Margin="5,5,5,5">
