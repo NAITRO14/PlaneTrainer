@@ -63,8 +63,6 @@ namespace PlaneTrainer.ViewModels
         public void ChangeTipText(Diffs dif)
         {
 
-            
-
             Tip.DifText = gameVariablesProviderService.GetDifficultyText(dif);
 
             Tip.TimeToReachPoint = Convert.ToString(gameVariablesProviderService.GetUpdateEnvTime(dif) / 1000);

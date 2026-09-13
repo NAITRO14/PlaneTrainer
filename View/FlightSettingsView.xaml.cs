@@ -86,7 +86,6 @@ namespace PlaneTrainer.View
                     From = ActualWidth,
                     To = 0 - Notif.ActualWidth,
                     Duration = TimeSpan.FromSeconds(4)
-                    
                 };
 
                 anim.Completed += (a, b) =>
@@ -107,11 +106,13 @@ namespace PlaneTrainer.View
                     case 1:
                         {
                             Border.Background = new SolidColorBrush(Colors.Red);
+
                             break;
                         }
                     case 2:
                         {
                             Border.Background = new SolidColorBrush(Colors.Orange);
+
                             break;
                         }
                     case 3:
